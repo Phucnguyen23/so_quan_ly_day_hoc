@@ -1,6 +1,6 @@
-/* Sổ dạy học: giữ sẵn trang trong máy. Có mạng thì luôn lấy bản mới nhất, mất mạng thì mở bản đã lưu. Dữ liệu học sinh không đi qua đây. */
+/* Sổ dạy học: giữ sẵn trang và thư viện trong máy. Có mạng thì luôn lấy bản mới nhất, mất mạng thì mở bản đã lưu. Dữ liệu học sinh không đi qua đây. */
 const C = 'sodayhoc-trang';
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['./so_quan_ly_day_hoc.html']))); });
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['./so_quan_ly_day_hoc.html', './xlsx.lib.js', './qr.lib.js']))); });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);

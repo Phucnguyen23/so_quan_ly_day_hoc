@@ -16,13 +16,12 @@ B. CÀI GOOGLE SHEET LẦN ĐẦU (làm một lần)
 2. Vào Extensions > Apps Script.
 3. Ở file Code.gs: xoá hết nội dung, dán toàn bộ nội dung file 1-Code.gs.txt.
 4. Tìm dòng MA_BI_MAT, đổi DOI-MA-NAY thành mã riêng của bạn (nên từ 10 kí tự trở lên, khó đoán).
-5. Bấm dấu + cạnh Files > HTML, đặt tên đúng là Index. Dán toàn bộ nội dung file 2-Index.html.txt. (Bước này để link /exec cũ vẫn mở được app; nếu chỉ dùng link app ở trên thì có thể bỏ qua.)
-6. Bấm Save project.
-7. Bấm Deploy > New deployment. Ở Select type chọn Web app.
+5. Bấm Save project.
+6. Bấm Deploy > New deployment. Ở Select type chọn Web app.
    Execute as: Me. Who has access: Anyone. Bấm Deploy.
-8. Bấm Authorize access, chọn tài khoản của bạn. Nếu Google báo "Google hasn't verified this app": bấm Advanced > Go to ... (unsafe) > Allow. Đây là script của chính bạn.
-9. Copy link Web app (kết thúc bằng /exec), rồi làm phần A.
-10. Lần đầu, Sheet còn trống: bấm "Nạp danh sách từ file vnEdu" (tải file sổ điểm các môn từ vnEdu, tên thường bắt đầu bằng so_diem_cac_mon_toi_day), hoặc "Nạp từ file .json" nếu đã có dữ liệu cũ.
+7. Bấm Authorize access, chọn tài khoản của bạn. Nếu Google báo "Google hasn't verified this app": bấm Advanced > Go to ... (unsafe) > Allow. Đây là script của chính bạn.
+8. Copy link Web app (kết thúc bằng /exec), rồi làm phần A.
+9. Lần đầu, Sheet còn trống: bấm "Nạp danh sách từ file vnEdu" (tải file sổ điểm các môn từ vnEdu, tên thường bắt đầu bằng so_diem_cac_mon_toi_day), hoặc "Nạp từ file .json" nếu đã có dữ liệu cũ.
 
 Các trang Học sinh, Điểm, Nợ bài, Nộp bài trong Google Sheet chỉ để xem. Sửa trực tiếp ở đó không có tác dụng.
 Đừng xoá trang ẩn _du_lieu.
@@ -48,7 +47,7 @@ F. MÃ QR NỘP VỞ, SBT
 2. Dán nhãn lên bìa vở, SBT. Em nào mất nhãn thì in lại riêng em đó, mã vẫn như cũ.
 3. Khi chấm: bấm "Quét QR", chọn unit, chọn mã chung tính cho Vở, SBT hay cả hai. Đưa từng cuốn vào khung camera, giữ yên khoảng 1 giây. App kêu bíp, rung nhẹ và hiện tên em vừa ghi. Quét trùng chỉ ghi một lần. Quét nhầm thì bấm Undo.
 4. Em nộp vở thiếu: quét xong, bấm vào ô Vở của em đó để đổi sang Thiếu. SBT chỉ có nộp hoặc chưa nộp.
-Lần đầu quét, trình duyệt hỏi quyền dùng camera: chọn Allow (Cho phép). Trên điện thoại, mở app bằng link web để quét; link Apps Script cũ có thể không mở được camera.
+Lần đầu quét, trình duyệt hỏi quyền dùng camera: chọn Allow (Cho phép).
 Trong mã QR không có tên hay mã vnEdu của học sinh.
 
 Người thực hiện ý tưởng: Nguyễn Quang Phúc, quangphuc.ag@gmail.com, 0975 001 720
