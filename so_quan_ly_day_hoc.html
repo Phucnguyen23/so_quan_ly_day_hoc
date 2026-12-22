@@ -218,14 +218,14 @@ button.chip.on.g{background:var(--ok-on)}button.chip.on.w{background:var(--th-on
 .grid td.f{box-shadow:inset 0 0 0 2px var(--ac)}
 
 /* thanh trên: hướng dẫn, trạng thái đồng bộ, thiết lập */
-nav .mo{display:none}#helpb{margin-left:auto;border:0;background:none;color:var(--mute)}#helpb:hover{color:var(--ac)}#sync{margin-left:0}#setb.on{background:var(--ac);border-color:var(--ac);color:var(--onac)}.r1{gap:12px}
+#helpb{margin-left:auto;border:0;background:none;color:var(--mute)}#helpb:hover{color:var(--ac)}#sync{margin-left:0}#setb.on{background:var(--ac);border-color:var(--ac);color:var(--onac)}.r1{gap:12px}
 /* tab Điểm: tag nằm dưới tên, cột tên vừa khít, cột cuối nhận phần dư */
 .mtb td.nm .who{display:block}.mtb .mini{display:flex;margin:1px 0 2px}.mtb:not(.stu) th,.mtb:not(.stu) td{width:1px;white-space:nowrap}.mtb:not(.stu) td.in{width:58px;min-width:58px}.mtb:not(.stu) tr>*:last-child{width:auto;white-space:normal}
 .mtb .nt0{min-width:110px}.mtb td.cm{min-width:280px}.mtb td.hn{font-size:.92em}.mtb td.hn .link{white-space:nowrap;color:var(--ink);font-weight:600}.mtb td.hn .link:hover{color:var(--ac)}
 /* màn hình đầu và hướng dẫn */
 .start h1{font-size:1.7em;margin:0 0 4px}.start .box{margin:14px 0}.start ol{margin:8px 0;padding-left:20px}.start li,.help li{margin:6px 0}.start{max-width:640px}.help{padding-left:20px;min-height:170px;max-width:560px}a{color:var(--ac)}
 dialog .seg{flex-wrap:wrap}
-@media(max-width:760px){nav .mo{display:flex}#helpb,#setb{display:none}#sync{margin-left:auto}.mtb:not(.stu) td.nm{width:99%;white-space:normal}.mtb:not(.stu) tr>*:last-child{width:1px}.mtb .mini{flex-wrap:wrap}.start{margin:10px 4px}}
+@media(max-width:760px){#helpb,#setb{display:none}#sync{margin-left:auto}.mtb:not(.stu) td.nm{width:99%;white-space:normal}.mtb:not(.stu) tr>*:last-child{width:1px}.mtb .mini{flex-wrap:wrap}.start{margin:10px 4px}}
 
 /* tag đặc biệt VIP */
 .hnb{display:inline-block;margin-left:6px;background:var(--hn-s);color:var(--hn);border-radius:4px;font-size:10.5px;font-weight:700;letter-spacing:.4px;padding:0 5px;line-height:1.5;vertical-align:1px;white-space:nowrap}
@@ -273,10 +273,11 @@ table.help{padding:0;border-collapse:collapse;min-height:0}.help th{font-size:1e
 .ab{font-weight:800;color:var(--ink)}.lv.ab{background:var(--sub);color:var(--ink);font-weight:800}
 .mtb td.in.abs input{background:var(--sub);color:var(--ink);font-weight:800;text-align:center}
 /* Mã QR: nút, bảng in nhãn, màn hình quét */
-button.qrb{background:var(--ac);border-color:var(--ac);color:var(--onac);font-weight:700}button.qrb:hover{background:var(--ac-d)}
-.qrd .lb{font-weight:700;margin:12px 0 4px}.qrd label.o{display:flex;gap:8px;align-items:center;padding:6px 9px;border:1px solid var(--line);border-radius:8px;margin:5px 0;cursor:pointer}
-.qrd label.o.on{border-color:var(--ac);background:var(--nm);font-weight:700}.qrd button.sm{padding:1px 7px}
-.qrd .lst{max-height:min(260px,36vh);overflow:auto;border:1px solid var(--line);border-radius:8px;padding:5px 9px;columns:2 180px}.qrd .lst label{display:block;break-inside:avoid;padding:2px 0}
+.qrv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px;max-width:1150px;align-items:start}.qrv h3{margin:14px 0 6px}
+.qpick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.qpick button{font-size:1.4em;font-weight:700;padding:14px 8px;border:3px solid var(--bd);border-radius:12px;white-space:normal;line-height:1.2}
+.qpick button.on{background:var(--ac);border-color:var(--ac);color:var(--onac)}.qpick button.on[data-qm=sbt]{background:var(--th);border-color:var(--th)}.qpick button.on::before{content:"✓ "}
+.qrv select.big{font-size:1.2em;padding:8px 12px;width:100%}.qrv .go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font-size:1.3em;font-weight:700;padding:14px;margin:16px 0 10px;border-radius:12px}.go svg,.cam svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}.go svg{width:30px;height:30px}
+.qrv .lst{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:5px 9px;columns:2 180px}.qrv .lst label{display:block;break-inside:avoid;padding:4px 0}
 #qscan{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#000;color:#fff;overflow:hidden}
 #qscan::backdrop{background:#000}
 #qscan video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -284,7 +285,7 @@ button.qrb{background:var(--ac);border-color:var(--ac);color:var(--onac);font-we
 #qscan .qtop{position:absolute;left:0;right:0;top:0;padding:10px 12px;background:#000b;display:flex;flex-direction:column;gap:7px}
 #qscan .r{display:flex;gap:7px;align-items:center;flex-wrap:wrap}#qscan .sp{flex:1}
 #qscan .qtop select,#qscan .qtop button{background:#ffffff22;color:#fff;border:1px solid #fff8;border-radius:7px;padding:4px 9px}
-#qscan .qtop select option{color:#000}#qscan .qtop .seg button.on{font-weight:800}
+#qscan .qtop .r>*{font-size:1.1em;padding:7px 12px}#qscan .qtop select option{color:#000}
 #qscan .qmsg{position:absolute;left:12px;right:12px;top:calc(44% + min(31vw,150px) + 12px);max-width:520px;margin:auto;border-radius:12px;padding:10px 14px;border:2px solid;display:flex;flex-direction:column}
 #qscan .qmsg b{font-size:1.35em;line-height:1.25}#qscan .qmsg small{font-size:.95em;font-weight:700}
 #qscan .qmsg.ok{background:#dff3e5;color:#0b5f2a;border-color:#0b5f2a}#qscan .qmsg.ok b{color:#063d1b}
@@ -294,8 +295,13 @@ button.qrb{background:var(--ac);border-color:var(--ac);color:var(--onac);font-we
 #qscan .qbot{position:absolute;left:0;right:0;bottom:0;background:#fff;color:#0f1820;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-radius:14px 14px 0 0;max-height:46vh;overflow:auto}
 #qscan .qbot .c{font-weight:800;color:#0f766e}#qscan .qbot ol{margin:6px 0;padding-left:20px}#qscan .qbot .r button{flex:1;background:#fff;color:#0f1820}
 #qscan #qsMiss{margin-top:8px;border-top:1px solid #c9d1d6;padding-top:6px}#qscan #qsMiss p{margin:6px 0}
-#qscan .qtop .seg button:not(.on){background:#ffffff26;color:#fff;border-color:#fff8}#qscan .qtop .seg button.on{background:#fff;color:#000;border-color:#fff}
-#qscan .qtop .seg{background:#ffffff1a;border:1px solid #fff6;border-radius:8px}#qscan .qtop .seg button{border:0}
+/* Vở màu xanh, Sách bài tập màu vàng: nhìn khung là biết đang quét gì */
+#qscan{--q:#5eead4}#qscan[data-mix=sbt]{--q:#fcd34d}#qscan .aim{border-color:var(--q);border-width:5px}#qscan .aim b{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-8px);background:var(--q);color:#000;font-size:1.25em;padding:2px 14px;border-radius:20px;white-space:nowrap}
+#qscan .qpick{max-width:560px;width:100%;margin:auto}#qscan .qpick button{font-size:1.35em;padding:11px 6px;border:3px solid #fff8;border-radius:12px}#qscan .qpick button.on{background:var(--q);border-color:var(--q);color:#000}
+/* Điện thoại: nút quét QR nổi giữa thanh dưới, tab con to cạnh nút Khoá */
+@media(max-width:760px){nav .cam,nav .cam:hover{position:relative;color:var(--ac);font-weight:700;background:none;justify-content:flex-end}.cam i{position:absolute;left:50%;bottom:21px;transform:translateX(-50%);width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:var(--ac);color:var(--onac);border:4px solid var(--card);box-shadow:0 3px 12px #0004}nav .cam svg{width:32px;height:32px}
+#main{padding-bottom:calc(92px + env(safe-area-inset-bottom))}#toast{bottom:96px}.seg.sub button{font-size:1.12em;font-weight:700;padding:8px 16px}.r2:has(.sub){gap:6px}.r2 .lock,.r2 .sub~[data-act=undo]{padding:8px 9px}.seat .mini .chip{font-size:0}}
+@media(max-width:400px){.r2 .lock svg{display:none}}@media(max-width:380px){.seg.sub button{font-size:1em;padding:8px 9px}}
 </style></head><body>
 <div id="top"><div class="r1"><span class="brand" id="brand"></span><div id="cb1" style="display:contents"></div><nav id="nav"></nav><button id="helpb" data-act="help">Hướng dẫn</button><button id="sync" data-act="sync"></button><button id="vnt" class="vnb" data-act="expVn" hidden title="Xuất điểm ra file để import lên vnEdu">Xuất vnEdu</button><button id="setb" data-view="set">Thiết lập</button></div><div class="banner" id="ban"></div><div class="r2" id="r2"></div></div>
 <main id="main"></main><div id="veil" hidden></div><aside id="side" hidden></aside><div id="pop" hidden></div><dialog id="dlg"></dialog><div id="toast" role="status"></div>
@@ -729,9 +735,9 @@ function setHw(k, id, patch) {
   put([[['hw', V.cls, k, id], r]]); render(true);
 }
 const cycle = (k, id) => { const s = hwRec(V.cls, k, id).s; setHw(k, id, { s: !s ? 'x' : s === 'x' && !k.endsWith('|sbt') ? 'thieu' : '' }); };
-const curUnit = () => {
-  const c = C(); let u = c.units.find(x => x.id === V.unit[V.cls]);
-  if (!u) { const ck = checkedCols(V.cls); u = ck.length ? ck[ck.length - 1].u : c.units[0]; }
+const curUnit = (cls = V.cls) => {
+  const c = DB.classes[cls]; let u = c.units.find(x => x.id === V.unit[cls]);
+  if (!u) { const ck = checkedCols(cls); u = ck.length ? ck[ck.length - 1].u : c.units[0]; }
   return u;
 };
 const hwMode = () => isPhone() ? 'list' : V.mode || 'grid';
@@ -1115,7 +1121,17 @@ function vSet() {
 
 /* ---------- khung ---------- */
 const APP = 'Sổ dạy học Tiếng Anh';
-const VIEWS = [['seat', 'Sơ đồ lớp', 'M4 4h6v5H4zM14 4h6v5h-6zM4 14h6v5H4zM14 14h6v5h-6z'], ['stu', 'Học sinh', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21c0-4 4-6 8-6s8 2 8 6'], ['hw', 'Nộp bài', 'M5 4h14v16H5zM9 9h6M9 13l2 2 4-4'], ['mark', 'Điểm', 'M4 20V10M10 20V4M16 20v-8M21 20H3'], ['stat', 'Thống kê', 'M4 5h16M4 10h11M4 15h14M4 20h7'], ['set', 'Thiết lập', 'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4']];
+const CAM = 'M4 8h3l2-3h6l2 3h3v11H4zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7';
+const VIEWS = [['seat', 'Sơ đồ lớp', 'M4 4h6v5H4zM14 4h6v5h-6zM4 14h6v5H4zM14 14h6v5h-6z'], ['stu', 'Học sinh', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21c0-4 4-6 8-6s8 2 8 6'], ['hw', 'Nộp bài', 'M5 4h14v16H5zM9 9h6M9 13l2 2 4-4'], ['mark', 'Điểm', 'M4 20V10M10 20V4M16 20v-8M21 20H3'], ['stat', 'Thống kê', 'M4 5h16M4 10h11M4 15h14M4 20h7'], ['qr', 'Mã QR', CAM], ['set', 'Thiết lập', 'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4']];
+/* Điện thoại: 5 nút dưới, nút quét QR nổi ở giữa. Học sinh nằm trong Sơ đồ lớp, Thống kê nằm trong Điểm. */
+const NAV_P = [['seat', 'stu'], ['hw'], ['qr'], ['mark', 'stat'], ['set']];
+const subTab = () => { const g = isPhone() && NAV_P.find(x => x[1] && x.includes(V.view)); return g ? seg('view', g.map(k => [k, VIEWS.find(v => v[0] === k)[1]]), V.view).replace('class="seg"', 'class="seg sub"') : ''; };
+function navHtml() {
+  const ic = p => `<svg viewBox="0 0 24 24"><path d="${p}"/></svg>`, v = k => VIEWS.find(x => x[0] === k);
+  if (!isPhone()) return VIEWS.filter(x => x[0] !== 'set').map(([k, t]) => `<button data-view="${k}" class="${V.view === k ? 'on' : ''}">${t}</button>`).join('');
+  return NAV_P.map(g => { const [k, t, p] = v(g[0]); return k === 'qr' ? `<button class="cam" data-act="qrScan" aria-label="Quét mã QR"><i>${ic(p)}</i>Quét QR</button>` : `<button data-view="${k}" class="${g.includes(V.view) ? 'on' : ''}">${ic(p)}${t}</button>`; }).join('');
+}
+const hwOnly = () => V.view === 'hw' || V.view === 'qr'; // trang chỉ dành cho lớp 3, 4, 5
 const UT = `<button data-act="undo" title="Trả lại thao tác vừa rồi (Ctrl+Z)">Undo</button><button class="trash" data-act="wipe" title="Xoá trắng" aria-label="Xoá trắng"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></button>`;
 const seg = (attr, list, cur) => `<span class="seg">${list.map(([v, t]) => `<button data-${attr}="${v}" class="${v === cur ? 'on' : ''}">${t}</button>`).join('')}</span>`;
 function bar2() {
@@ -1125,36 +1141,38 @@ function bar2() {
     return (isPhone() ? '' : seg('mode', [['grid', 'Cả năm'], ['list', 'Theo unit']], m))
       + (m === 'grid' ? `<span class="ctl">Từ <select data-from>${opt(Math.min(V.from, c.units.length))}</select> đến <select data-to>${opt(Math.min(V.to, c.units.length))}</select></span><label class="ctl"><input type="checkbox" data-hs ${V.hideSkip ? 'checked' : ''}> Ẩn cột không kiểm</label>`
         : `<span class="ctl"><button data-ust="-1" aria-label="Unit trước" ${i ? '' : 'disabled'}>‹</button><select data-unit aria-label="Unit">${c.units.map(x => `<option value="${x.id}" ${x === u ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select><button data-ust="1" aria-label="Unit sau" ${i < c.units.length - 1 ? '' : 'disabled'}>›</button></span>`)
-      + `<span class="sp"></span><button class="qrb" data-act="qrScan" title="Mở camera, quét nhãn QR trên vở, SBT">📷 Quét QR</button>${isPhone() ? '' : `<button data-act="qrPrint" title="In nhãn mã QR để dán vào vở, SBT">🖨 In mã QR</button><span class="ctl">${TOUCH ? '' : `Tick bằng ${seg('clk', [['double', 'Nhấp đúp'], ['single', 'Nhấp 1 lần']], V.click)}`}${UT}</span>`}<button class="pc" data-act="xlsHw">Xuất Excel</button>`;
+      + `<span class="sp"></span>${isPhone() ? '' : `<span class="ctl">${TOUCH ? '' : `Tick bằng ${seg('clk', [['double', 'Nhấp đúp'], ['single', 'Nhấp 1 lần']], V.click)}`}${UT}</span>`}<button class="pc" data-act="xlsHw">Xuất Excel</button>`;
   }
-  if (V.view === 'seat') return `<span class="sp"></span>${V.lock ? '' : '<button data-act="undo" title="Trả lại thao tác vừa rồi (Ctrl+Z)">Undo</button>'}<button class="lock${V.lock ? '' : ' open'}" data-act="lock" title="${V.lock ? 'Bấm để mở khoá và đổi chỗ ngồi' : 'Bấm để khoá chỗ ngồi'}">${lockIc(V.lock)} ${V.lock ? 'Đã khoá' : 'Khoá lại'}</button>`;
-  if (V.view === 'mark' && isPhone()) return '';
+  if (V.view === 'qr') return '';
+  if (V.view === 'seat') return `${subTab()}<span class="sp"></span>${V.lock ? '' : '<button data-act="undo" title="Trả lại thao tác vừa rồi (Ctrl+Z)">Undo</button>'}<button class="lock${V.lock ? '' : ' open'}" data-act="lock" title="${V.lock ? 'Bấm để mở khoá và đổi chỗ ngồi' : 'Bấm để khoá chỗ ngồi'}">${lockIc(V.lock)} ${V.lock ? 'Đã khoá' : 'Khoá lại'}</button>`;
+  if (V.view === 'mark' && isPhone()) return subTab();
   if (V.view === 'mark') return seg('mk', [...PERIODS.map(p => [p, PS[p]]), ['year', 'Cả năm'], ['c', 'Chưa hoàn thành']], V.mk === 'p' ? V.pid : V.mk) + '<span class="sp pc"></span>'
     + (V.mk === 'p' ? `<span class="ctl">${isCK(V.pid) ? `<span class="inpm">Nhập điểm theo ${seg('tot', [['0', 'Từng kĩ năng'], ['1', 'Điểm tổng']], V.total ? '1' : '0')}</span>` : ''}${UT}</span>` : `<button class="pc" data-act="${V.mk === 'c' ? 'xlsC' : 'xlsYear'}">Xuất Excel</button>`)
     + '<button class="pc" data-act="expVn">Xuất file vnEdu</button>';
-  if (V.view === 'stat') return seg('sem', [['hk1', 'Học kì I'], ['year', 'Cả năm']], V.sem) + seg('stat', [['score', 'Điểm'], ['skill', 'Kĩ năng'], ['owe', 'Nợ bài']], V.stat) + '<span class="sp pc"></span><button class="pri pc" data-act="xlsStat">Xuất Excel</button>';
-  return pidSeg() + '<span class="sp"></span>' + UT;
+  if (V.view === 'stat') return subTab() + seg('sem', [['hk1', 'Học kì I'], ['year', 'Cả năm']], V.sem) + seg('stat', [['score', 'Điểm'], ['skill', 'Kĩ năng'], ['owe', 'Nợ bài']], V.stat) + '<span class="sp pc"></span><button class="pri pc" data-act="xlsStat">Xuất Excel</button>';
+  return subTab() + pidSeg() + '<span class="sp"></span>' + UT;
 }
 function classBar() {
   if (V.view === 'set' || V.view === 'stat' || (V.view === 'mark' && V.mk === 'c')) return '';
-  const l = classNames().filter(x => V.view !== 'hw' || hasHw(x));
+  const l = classNames().filter(x => !hwOnly() || hasHw(x));
   return `<div class="cls">${l.map(x => `<button data-cls="${esc(x)}" class="${x === V.cls ? 'on' : ''}">${esc(x)}</button>`).join('')}</div>`;
 }
 let later = false;
 function render(keep) {
-  const cl = classNames(), l = V.view === 'hw' ? cl.filter(hasHw) : cl;
+  const cl = classNames(), l = hwOnly() ? cl.filter(hasHw) : cl;
   if (!l.includes(V.cls)) V.cls = l[0] || cl[0] || null;
   document.documentElement.style.setProperty('--fs', isPhone() ? '14px' : V.fs + 'px');
   const ph = isPhone();
   $('#brand').textContent = APP;
   $('#vnt').hidden = isPhone() || !cl.length; $('#setb').className = V.view === 'set' ? 'on' : '';
-  $('#nav').innerHTML = VIEWS.map(([k, t, p]) => `<button data-view="${k}" class="${V.view === k ? 'on' : ''}${k === 'set' ? ' mo' : ''}"><svg viewBox="0 0 24 24"><path d="${p}"/></svg>${t}</button>`).join('');
+  $('#nav').innerHTML = navHtml();
   $('#cb1').innerHTML = ph && cl.length ? classBar() || `<b>${VIEWS.find(v => v[0] === V.view)[1]}</b>` : '';
   $('#r2').innerHTML = cl.length ? (ph ? '' : classBar()) + bar2() : '';
   // giữ chỗ đang cuộn của trang, của #main và của mọi khung bảng (.wrap) khi vẽ lại
   const M = $('#main'), D = document.scrollingElement, pos = e => [e.scrollTop, e.scrollLeft], sc = keep ? { d: pos(D), m: pos(M), w: $$('.wrap', M).map(pos) } : { m: [0, 0], w: [] };
-  M.innerHTML = !cl.length && V.view !== 'set' ? start() : V.view === 'hw' && !l.length ? '<p class="mute">Chưa có lớp 3, 4, 5 nào để theo dõi nộp bài.</p>' : ({ seat: vSeat, hw: vHw, mark: vMark, stu: vStu, stat: vStat, set: vSet })[V.view]();
+  M.innerHTML = !cl.length && V.view !== 'set' ? start() : hwOnly() && !l.length ? '<p class="mute">Chưa có lớp 3, 4, 5 nào để theo dõi nộp bài.</p>' : ({ seat: vSeat, hw: vHw, mark: vMark, stu: vStu, stat: vStat, qr: vQr, set: vSet })[V.view]();
   const put2 = (e, p) => { if (e && p) { e.scrollTop = p[0]; e.scrollLeft = p[1]; } };
+  if (V.view === 'qr') qrCount();
   put2(M, sc.m); $$('.wrap', M).forEach((e, i) => put2(e, sc.w[i] || [0, 0])); put2(D, sc.d);
   saveV(); status(); later = false;
 }
@@ -1169,9 +1187,10 @@ const VN_STEPS = `<ol class="vs"><li>Vào vnEdu, tải file Excel sổ điểm c
 const HELP = [
   ['Sơ đồ lớp', 'Xem chỗ ngồi, sĩ số và tag của từng em.', 'Bấm tên học sinh để vào nhập điểm kì hiện tại. Bấm ổ khoá để mở, rồi kéo thả đổi chỗ.'],
   ['Học sinh', 'Gắn tag đặc điểm cho từng em.', 'Chọn kì, bấm vào tag để bật hoặc tắt. Màu tím là tag của kì trước.'],
-  ['Nộp bài', 'Theo dõi nộp vở và SBT (lớp 3, 4, 5).', 'Nhấp đúp vào ô (hoặc nhấp 1 lần, chọn cạnh nút Undo). Vở: ✓ là đã nộp, nhấp tiếp là Thiếu, nhấp nữa là trống. SBT chỉ có ✓ hoặc trống. Bấm chọn một ô rồi dùng phím: Space tick/bỏ tick, X là đã nộp, T là Thiếu (chỉ Vở), Delete để xoá, mũi tên để di chuyển. Trên điện thoại chỉ cần chạm.<br><b>Mã QR:</b> bấm <b>In mã QR</b> để in nhãn dán vào vở, SBT (giấy decal A4 24 nhãn). Khi chấm, bấm <b>Quét QR</b>, chọn unit rồi đưa từng cuốn vào camera: app tự ghi đã nộp. Em nộp thiếu thì bấm thêm vào ô Vở để đổi sang Thiếu.'],
+  ['Nộp bài', 'Theo dõi nộp vở và SBT (lớp 3, 4, 5).', 'Nhấp đúp vào ô (hoặc nhấp 1 lần, chọn cạnh nút Undo). Vở: ✓ là đã nộp, nhấp tiếp là Thiếu, nhấp nữa là trống. SBT chỉ có ✓ hoặc trống. Bấm chọn một ô rồi dùng phím: Space tick/bỏ tick, X là đã nộp, T là Thiếu (chỉ Vở), Delete để xoá, mũi tên để di chuyển. Trên điện thoại chỉ cần chạm.'],
   ['Điểm', 'Nhập điểm kiểm tra định kì, xếp loại và nhận xét.', 'Chọn kì, gõ điểm rồi Enter. Ở kì cuối, chọn Nhập điểm theo (cạnh nút Undo): Từng kĩ năng là gõ điểm Nghe, Đọc, Viết, Nói; Điểm tổng là chỉ gõ một điểm trên 10, dùng cho mọi khối lớp. App tự xếp loại và gợi ý nhận xét, bấm vào để sửa. Xong thì bấm nút đỏ Xuất vnEdu. Trên điện thoại chỉ xem mức của 4 kì và ghi chú. Em không dự kiểm tra cuối kì (chuyển đi...) thì gõ / vào ô điểm: không tính vào thống kê, xuất vnEdu để trống. Kì khác vẫn nhập bình thường.'],
   ['Thống kê', 'Xem kết quả học kì I và cả năm.', 'Có số em theo từng mức, từng con điểm và từng kĩ năng.'],
+  ['Mã QR', 'In nhãn và quét nộp vở, sách bài tập.', 'Mỗi em một mã, dùng chung cho vở và sách bài tập. In nhãn trên máy tính (giấy decal A4 24 nhãn). Khi chấm: chọn <b>Vở</b> hoặc <b>Sách bài tập</b>, chọn unit, bấm <b>Bắt đầu quét</b> rồi đưa từng cuốn vào camera. Trên điện thoại, bấm nút máy ảnh ở giữa. Em nộp thiếu thì vào tab Nộp bài, bấm ô Vở để đổi sang Thiếu.'],
   ['Thiết lập', 'Chọn nơi lưu dữ liệu, màu, tag, số unit.', 'Dữ liệu lưu trên máy. Muốn dùng nhiều máy hoặc điện thoại thì đồng bộ qua Google Drive.']];
 function openHelp() { showDlg(`<h2>Mỗi tab dùng để làm gì?</h2><table class="help">${HELP.map(([a, b, c]) => `<tr><th>${a}</th><td><b>${b}</b><br>${c}</td></tr>`).join('')}</table><div class="vnh"><h3>Xuất điểm lên vnEdu</h3><p>Bấm nút đỏ <b>Xuất vnEdu</b> ở thanh trên cùng (chỉ có trên máy tính).</p>${VN_STEPS}<p class="sm">Em nào chưa nhập đủ điểm thì app để trống, sau đó nhập thêm rồi xuất lại được. Lần đầu nên thử với một lớp.</p></div><p class="sm">Bấm nhầm thì bấm <b>Undo</b>. Chia sẻ app thì chỉ gửi link app. Đừng gửi link /exec, mã bí mật hay file .json vì có dữ liệu học sinh.</p><div class="row"><button class="pri" data-x>Đã hiểu</button></div>`); }
 function wizSave(rep) {
@@ -1235,6 +1254,7 @@ document.addEventListener('click', e => {
   if (d.k) { if (held) { held = false; return; } if (b.tagName === 'TD') setFoc(d.k, d.id); if (single() || !e.detail) cycle(d.k, d.id); return; }
   if (d.col) return colMenu(d.col, b);
   if (d.act) return ACT[d.act](b);
+  if (d.qm) return qrPick(d.qm);
   if (d.view) { V.view = d.view; sel = null; return render(); }
   if (d.cls) { V.cls = d.cls; foc = sel = null; return render(); }
   if (d.mode) { V.mode = d.mode; sel = null; return render(); }
@@ -1270,6 +1290,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('change', e => {
   const t = e.target, d = t.dataset;
+  if (d.qp) { t.checked ? QP.off.delete(d.qp) : QP.off.add(d.qp); return qrCount(); }
   if (d.unit != null) { V.unit[V.cls] = t.value; return render(); }
   if (d.from != null) { V.from = +t.value; if (V.to < V.from) V.to = V.from; return render(true); }
   if (d.to != null) { V.to = +t.value === C().units.length ? 99 : +t.value; if (V.from > V.to) V.from = V.to; return render(true); }
@@ -1518,10 +1539,12 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catc
 if (FS.ok) idb('readonly', s => s.get('h')).then(h => h && openHandle(h, false)).then(() => status()).catch(() => { });
 
 /* ---------- mã QR nộp vở/SBT ----------
-   Nội dung mã: "SDH:<loại>:<mã em>". Loại V = Vở, S = SBT, C = mã chung cho cả hai.
+   Nội dung mã: "SDH:<loại>:<mã em>". Nhãn in ra là loại C, mã chung: quét tính cho Vở hay Sách bài tập là do người dùng chọn.
+   Loại V (Vở), S (SBT) chỉ còn để đọc nhãn riêng đã in trước 22/12/2026.
    Mã em tính từ mã vnEdu cộng khoá riêng DB.meta.qk, nên không lộ tên hay mã vnEdu, và in lại vẫn ra đúng mã cũ.
    Quét chỉ ghi "đã nộp" (s: 'x') qua put(): có Undo và đồng bộ như bấm tay. */
-const QR_KIND = { V: [['vo'], 'VỞ'], S: [['sbt'], 'SBT'], C: [null, 'VỞ + SBT'] };
+const QR_OWN = { V: 'vo', S: 'sbt' }, QR_LAB = { vo: 'Vở', sbt: 'Sách bài tập' };
+const qrMix = () => V.qrMix === 'sbt' ? 'sbt' : 'vo';
 function qrKey() {
   if (!DB.meta.qk) { const a = new Uint32Array(3); crypto.getRandomValues(a); setMeta({ qk: [...a].map(x => x.toString(36)).join('') }); changed(); }
   return DB.meta.qk;
@@ -1534,13 +1557,13 @@ function qrHash(str) { // cyrb53: băm 53 bit, đủ để mỗi em một mã kh
   return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36).toUpperCase().padStart(9, '0').slice(-9);
 }
 const qrCode = id => qrHash(qrKey() + '|' + id);
-const qrText = (kind, id) => `SDH:${kind}:${qrCode(id)}`;
+const qrText = (id, kind = 'C') => `SDH:${kind}:${qrCode(id)}`;
 function qrSvg(text) { const q = qrcode(0, 'M'); q.addData(text, 'Alphanumeric'); q.make(); return q.createSvgTag({ cellSize: 2, margin: 0, scalable: true }); }
 
 /* ----- in nhãn: tờ A4 24 nhãn (3 cột × 8 hàng, mỗi nhãn 70 × 37 mm) ----- */
-function qrLabelsHtml(cls, ids, kind) {
+function qrLabelsHtml(cls, ids) {
   const c = DB.classes[cls], st = ids.map(id => c.students.find(s => s.id === id)).filter(Boolean);
-  const labs = st.flatMap(s => (kind === 'VS' ? ['V', 'S'] : [kind]).map(k => `<div class="lab">${qrSvg(qrText(k, s.id))}<div class="t"><b>${esc(full(s))}</b><span>Lớp ${esc(cls)}</span><i>${QR_KIND[k][1]}</i></div></div>`));
+  const labs = st.map(s => `<div class="lab">${qrSvg(qrText(s.id))}<div class="t"><b>${esc(full(s))}</b><span>Lớp ${esc(cls)}</span><i>VỞ + SBT</i></div></div>`);
   const pages = []; for (let i = 0; i < labs.length; i += 24) pages.push(`<div class="pg">${labs.slice(i, i + 24).join('')}</div>`);
   return `<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Mã QR lớp ${esc(cls)}</title><style>
 @page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font:500 11pt/1.25 "Segoe UI",Arial,sans-serif;color:#000}
@@ -1550,35 +1573,37 @@ function qrLabelsHtml(cls, ids, kind) {
 .t i{font-style:normal;font-weight:800;font-size:9.5pt;border:.5mm solid #000;border-radius:1mm;padding:0 1.5mm;align-self:flex-start}
 @media print{.lab{outline:0}}</style></head><body>${pages.join('')}</body></html>`;
 }
-function qrPrint(cls, ids, kind) {
+function qrPrint(cls, ids) {
   const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
   f.onload = () => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { toast('Trình duyệt không cho in từ đây'); } setTimeout(() => f.remove(), 60000); };
-  f.srcdoc = qrLabelsHtml(cls, ids, kind); document.body.appendChild(f);
+  f.srcdoc = qrLabelsHtml(cls, ids); document.body.appendChild(f);
 }
-async function qrPrintDlg() {
-  const cl = classNames().filter(hasHw); if (!cl.length) return toast('Chưa có lớp 3, 4, 5 nào');
-  try { await need('jsQR'); } catch (e) { return toast(e.message); }
-  let cls = cl.includes(V.cls) ? V.cls : cl[0], kind = V.qrKind || 'C';
-  const KINDS = [['V', 'Vở (mỗi em 1 nhãn)'], ['S', 'SBT (mỗi em 1 nhãn)'], ['C', 'Mã chung Vở + SBT (mỗi em 1 nhãn)'], ['VS', 'Vở và SBT riêng (mỗi em 2 nhãn)']];
-  const draw = keep => {
-    const st = actives(DB.classes[cls]), on = keep || new Set(st.map(s => s.id));
-    const count = () => { const n = $$('#qrl input:checked').length, labs = n * (kind === 'VS' ? 2 : 1); $('#qrn').textContent = `${n} em · ${labs} nhãn · ${Math.ceil(labs / 24) || 0} tờ A4`; $('#qrgo').disabled = !n; };
-    showDlg(`<h2>In mã QR</h2><div class="qrd"><label class="ctl">Lớp <select id="qrc">${cl.map(x => `<option ${x === cls ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label>
-      <div class="lb">Loại nhãn</div>${KINDS.map(([k, t]) => `<label class="o${k === kind ? ' on' : ''}"><input type="radio" name="qrk" value="${k}" ${k === kind ? 'checked' : ''}> ${t}</label>`).join('')}
-      <div class="lb">Học sinh <span class="mute" id="qrn"></span> <button id="qra" class="sm">Chọn hết</button> <button id="qrb" class="sm">Bỏ hết</button></div>
-      <div class="lst" id="qrl">${st.map(s => `<label><input type="checkbox" value="${s.id}" ${on.has(s.id) ? 'checked' : ''}> ${esc(full(s))}</label>`).join('')}</div>
-      <p class="sm mute">Tờ A4 gồm 24 nhãn (3 cột × 8 hàng, mỗi nhãn 70 × 37 mm), hợp với giấy decal A4 24 nhãn. Khi in, chọn khổ A4, tỉ lệ 100% (không co giãn). Muốn in lại cho em bị mất nhãn, chỉ tick em đó.</p></div>
-      <div class="row"><button data-x>Huỷ</button><button class="pri" id="qrgo">In</button></div>`, d => {
-      $('#qrc', d).onchange = e => { cls = e.target.value; draw(); };
-      $$('[name=qrk]', d).forEach(r => r.onchange = () => { kind = r.value; V.qrKind = kind; saveV(); $$('.qrd label.o', d).forEach(l => l.classList.toggle('on', l.contains(r))); count(); });
-      $('#qra', d).onclick = () => { $$('#qrl input').forEach(x => x.checked = true); count(); };
-      $('#qrb', d).onclick = () => { $$('#qrl input').forEach(x => x.checked = false); count(); };
-      $('#qrl', d).onchange = count; count();
-      $('#qrgo', d).onclick = () => { const ids = $$('#qrl input:checked').map(x => x.value); dlg.close(); qrPrint(cls, ids, kind); };
-    });
-  };
-  draw();
+
+/* ----- tab Mã QR ----- */
+const qrPickHtml = () => `<div class="qpick">${CT.map(([t]) => `<button data-qm="${t}" class="${t === qrMix() ? 'on' : ''}" aria-pressed="${t === qrMix()}">${QR_LAB[t]}</button>`).join('')}</div>`;
+function qrPick(t) {
+  V.qrMix = t; saveV(); $$('[data-qm]').forEach(b => { const on = b.dataset.qm === t; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  if (!QS) return render(true);
+  QS.last = ''; $('#qscan').dataset.mix = t; $('#qscan .aim b').textContent = QR_LAB[t]; qrSum(); qrMissing(true);
 }
+let QP = { cls: null, off: new Set() }; // các em không in nhãn
+function vQr() {
+  const c = C(), st = actives(c), u = curUnit(), k = qrMix(), n = colStat(V.cls, u.id + '|' + k), skip = u.cols[k]?.skip;
+  if (QP.cls !== V.cls) QP = { cls: V.cls, off: new Set() };
+  return `<div class="qrv"><section class="box pad"><h2>Quét nộp bài</h2>
+    <h3>1. Đang thu gì?</h3>${qrPickHtml()}
+    <h3>2. Unit nào?</h3><select class="big" data-unit aria-label="Unit">${c.units.map(x => `<option value="${x.id}" ${x === u ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select>
+    <button class="pri go" data-act="qrScan"><svg viewBox="0 0 24 24"><path d="${CAM}"/></svg>Bắt đầu quét</button>
+    <p>Lớp <b>${esc(V.cls)}</b>, ${esc(u.name)}, ${QR_LAB[k]}: ${skip ? 'đang để <b>không kiểm</b>. Bật lại ở tab Nộp bài.' : `đã nộp <b>${n.x + n.t}/${n.n}</b>`}</p><p class="sm mute">Quét được mọi lớp, app tự nhận ra em thuộc lớp nào.</p></section>
+  ${isPhone() ? '' : `<section class="box pad"><h2>In nhãn lớp ${esc(V.cls)}</h2><p class="mute">Mỗi em một mã, dùng chung cho vở và sách bài tập. Nhãn bị mất thì chỉ chọn em đó rồi in lại, mã vẫn như cũ.</p>
+    <div class="row"><button data-act="qrAll">Chọn hết</button><button data-act="qrNone">Bỏ hết</button><b id="qrn"></b></div>
+    <div class="lst" id="qrl">${st.map(s => `<label><input type="checkbox" data-qp="${s.id}" ${QP.off.has(s.id) ? '' : 'checked'}> ${esc(full(s))}</label>`).join('')}</div>
+    <div class="row"><button class="pri" data-act="qrPrint" id="qrgo">In nhãn</button></div>
+    <p class="sm mute">Giấy decal A4 24 nhãn (3 cột × 8 hàng, mỗi nhãn 70 × 37 mm). Khi in, chọn khổ A4, tỉ lệ 100%.</p></section>`}</div>`;
+}
+const qrIds = () => actives(C()).map(s => s.id).filter(id => !QP.off.has(id));
+function qrCount() { const e = $('#qrn'); if (!e) return; const n = qrIds().length; e.textContent = `${n} em · ${Math.ceil(n / 24)} tờ A4`; $('#qrgo').disabled = !n; }
+function qrSelect(all) { QP.off = new Set(all ? [] : actives(C()).map(s => s.id)); $$('[data-qp]').forEach(x => x.checked = all); qrCount(); }
 
 /* ----- quét liên tục bằng camera ----- */
 let QS = null; // phiên quét đang mở
@@ -1604,25 +1629,15 @@ function qrHit(text) {
   const c = DB.classes[f.cls], u = c.units.find(x => x.id === QS.unit);
   if (!hasHw(f.cls) || !u) { qrShow('bad', `${esc(full(f.s))}, lớp ${esc(f.cls)}`, `Lớp này không có ${esc(QS.unitName)}.`); qrBeep(false); return 'không có unit'; }
   QS.cls = f.cls;
-  const ts = QR_KIND[m[1]][0] || (QS.mix === 'both' ? ['vo', 'sbt'] : [QS.mix]);
-  const list = [], done = [], skip = [], thieu = [];
-  for (const tt of ts) {
-    const k = u.id + '|' + tt, lab = LAB[tt], r = hwRec(f.cls, k, f.s.id);
-    if (u.cols[tt]?.skip) skip.push(lab);
-    else if (r.s === 'thieu') thieu.push(lab);
-    else if (r.s === 'x') done.push(lab);
-    else { list.push([['hw', f.cls, k, f.s.id], { ...r, s: 'x' }]); const col = (u.cols[tt] ||= {}); if (!col.date) { col.date = today(); touchClass(c); } }
+  const t1 = QR_OWN[m[1]] || qrMix(), lab = QR_LAB[t1], k = u.id + '|' + t1, r = hwRec(f.cls, k, f.s.id), nm = qrName(f.s), col = (u.cols[t1] ||= {});
+  if (col.skip || r.s) {
+    const why = col.skip ? `${lab}: không kiểm` : r.s === 'thieu' ? `${lab} đang là Thiếu` : `${lab} đã ghi rồi`;
+    QS.log.unshift({ nm, txt: why }); qrShow(col.skip ? 'bad' : 'same', nm, why); qrBeep(false); return col.skip ? 'không kiểm' : 'đã có';
   }
-  const nm = qrName(f.s), labs = list.map(x => LAB[x[0][2].split('|')[1]]);
-  if (list.length) {
-    put(list); qrBeep(true);
-    QS.log.unshift({ nm, txt: labs.join(' + '), undo: true });
-    qrShow('ok', nm, `✓ Đã ghi nộp ${labs.join(' + ')} · lớp ${esc(f.cls)}${thieu.length ? ` · ${thieu.join(', ')} vẫn để Thiếu` : ''}${skip.length ? ` · ${skip.join(', ')} không kiểm` : ''}`);
-    return 'ghi ' + labs.join('+');
-  }
-  const why = [done.length && `${done.join(', ')} đã ghi rồi`, thieu.length && `${thieu.join(', ')} đang là Thiếu`, skip.length && `${skip.join(', ')} không kiểm`].filter(Boolean).join(' · ');
-  QS.log.unshift({ nm, txt: why }); qrShow(done.length || thieu.length ? 'same' : 'bad', nm, esc(why)); qrBeep(false);
-  return done.length || thieu.length ? 'đã có' : 'không kiểm';
+  if (!col.date) { col.date = today(); touchClass(c); }
+  put([[['hw', f.cls, k, f.s.id], { ...r, s: 'x' }]]); qrBeep(true);
+  QS.log.unshift({ nm, txt: lab, undo: true }); qrShow('ok', nm, `✓ Đã ghi nộp ${lab} · lớp ${esc(f.cls)}`);
+  return 'ghi ' + LAB[t1];
 }
 /* big, small là HTML đã an toàn (tên học sinh đã qua esc) */
 function qrShow(cls, big, small) {
@@ -1634,34 +1649,33 @@ function qrSum() {
   const s = $('#qsSum'); if (!s || !QS) return;
   const c = DB.classes[QS.cls], u = c && c.units.find(x => x.id === QS.unit);
   if (!u) { s.innerHTML = ''; return; }
-  const part = t => { if (u.cols[t]?.skip) return `${LAB[t]}: không kiểm`; const x = colStat(QS.cls, u.id + '|' + t); return `${LAB[t]} <b>${x.x + x.t}/${x.n}</b>`; };
-  s.innerHTML = `<div class="c">Lớp ${esc(QS.cls)} · ${esc(u.name)} · ${part('vo')} · ${part('sbt')}</div><ol>${QS.log.slice(0, 4).map(l => `<li>${l.nm}: ${esc(l.txt)}</li>`).join('')}</ol>`;
+  const k = qrMix(), x = colStat(QS.cls, u.id + '|' + k);
+  s.innerHTML = `<div class="c">Lớp ${esc(QS.cls)} · ${esc(u.name)} · ${QR_LAB[k]} ${u.cols[k]?.skip ? 'không kiểm' : `${x.x + x.t}/${x.n}`}</div><ol>${QS.log.slice(0, 4).map(l => `<li>${l.nm}: ${esc(l.txt)}</li>`).join('')}</ol>`;
 }
-function qrMissing() {
-  const c = DB.classes[QS.cls], u = c.units.find(x => x.id === QS.unit); if (!u) return;
-  const L = t => { if (u.cols[t]?.skip) return ''; const l = actives(c).filter(s => !hwRec(QS.cls, u.id + '|' + t, s.id).s); return `<p><b>${LAB[t]}: ${l.length ? l.length + ' em chưa nộp' : 'đủ cả lớp'}</b>${l.length ? '<br>' + l.map(s => qrName(s)).join(', ') : ''}</p>`; };
-  const p = $('#qsMiss'); p.hidden = !p.hidden; p.innerHTML = `<b>Lớp ${esc(QS.cls)} · ${esc(u.name)}</b>${L('vo')}${L('sbt')}`;
+/* keep: chỉ vẽ lại nếu danh sách đang mở */
+function qrMissing(keep) {
+  const p = $('#qsMiss'), c = DB.classes[QS.cls], u = c.units.find(x => x.id === QS.unit); if (!u || (keep === true && p.hidden)) return;
+  if (keep !== true) p.hidden = !p.hidden;
+  const t = qrMix(), l = u.cols[t]?.skip ? null : actives(c).filter(s => !hwRec(QS.cls, u.id + '|' + t, s.id).s);
+  p.innerHTML = `<b>Lớp ${esc(QS.cls)} · ${esc(u.name)} · ${QR_LAB[t]}: ${!l ? 'không kiểm' : l.length ? l.length + ' em chưa nộp' : 'đủ cả lớp'}</b>${l && l.length ? '<br>' + l.map(qrName).join(', ') : ''}`;
 }
 async function qrScan() {
-  const c = C(); if (!c || !hasHw(V.cls)) return toast('Chọn một lớp 3, 4 hoặc 5 trước');
-  const u = curUnit();
-  QS = { cls: V.cls, unit: u.id, unitName: u.name, mix: V.qrMix || 'both', log: [], run: true, last: '', lastT: 0 };
+  const cls = V.cls && hasHw(V.cls) ? V.cls : classNames().find(hasHw); if (!cls) return toast('Chưa có lớp 3, 4, 5 nào để quét');
+  const c = DB.classes[cls], u = curUnit(cls), t = qrMix();
+  QS = { cls, unit: u.id, unitName: u.name, log: [], run: true, last: '', lastT: 0 };
   try { QS.ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { }
   qrKey();
-  const d = document.createElement('dialog'); d.id = 'qscan';
-  d.innerHTML = `<video id="qsV" playsinline muted></video><div class="aim"></div>
-  <div class="qtop"><div class="r"><b>Quét QR</b><span class="sp"></span><button id="qsX">✕ Đóng</button></div>
-  <div class="r"><select id="qsU" aria-label="Unit">${c.units.map(x => `<option value="${x.id}" ${x.id === u.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select><span>Mã chung tính cho</span>
-  <span class="seg" id="qsM">${[['vo', 'Vở'], ['sbt', 'SBT'], ['both', 'Cả hai']].map(([k, t]) => `<button data-qm="${k}" class="${k === QS.mix ? 'on' : ''}">${t}</button>`).join('')}</span></div></div>
+  const d = document.createElement('dialog'); d.id = 'qscan'; d.dataset.mix = t;
+  d.innerHTML = `<video id="qsV" playsinline muted></video><div class="aim"><b>${QR_LAB[t]}</b></div>
+  <div class="qtop"><div class="r"><select id="qsU" aria-label="Unit">${c.units.map(x => `<option value="${x.id}" ${x.id === u.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select><span class="sp"></span><button id="qsX">✕ Đóng</button></div>${qrPickHtml()}</div>
   <div id="qsMsg" class="qmsg wait"><b>Đang mở camera…</b><small>Đưa nhãn QR vào khung, giữ yên khoảng 1 giây.</small></div>
   <div class="qbot"><div id="qsSum"></div><div class="r"><button id="qsUndo">Undo</button><button id="qsMis">Em nào chưa nộp?</button></div><div id="qsMiss" hidden></div></div>`;
   document.body.appendChild(d); d.showModal(); qrSum();
   const stop = () => { if (!QS) return; QS.run = false; if (QS.stream) QS.stream.getTracks().forEach(t => t.stop()); try { QS.ac && QS.ac.close(); } catch (e) { } QS = null; d.remove(); render(true); };
   d.addEventListener('close', stop); $('#qsX', d).onclick = () => d.close();
-  $('#qsU', d).onchange = e => { QS.unit = e.target.value; QS.unitName = e.target.selectedOptions[0].text; V.unit[V.cls] = QS.unit; QS.last = ''; qrSum(); if (!$('#qsMiss').hidden) { $('#qsMiss').hidden = true; qrMissing(); } };
-  $$('[data-qm]', d).forEach(b => b.onclick = () => { QS.mix = V.qrMix = b.dataset.qm; saveV(); $$('[data-qm]', d).forEach(x => x.classList.toggle('on', x === b)); QS.last = ''; });
+  $('#qsU', d).onchange = e => { QS.unit = e.target.value; QS.unitName = e.target.selectedOptions[0].text; V.unit[cls] = QS.unit; QS.last = ''; qrSum(); qrMissing(true); };
   $('#qsUndo', d).onclick = () => { const i = QS.log.findIndex(l => l.undo); if (i < 0) return toast('Chưa có gì để Undo'); undo(); QS.log.splice(i, 1); QS.last = ''; qrShow('wait', 'Đã trả lại lượt quét vừa rồi'); };
-  $('#qsMis', d).onclick = qrMissing;
+  $('#qsMis', d).onclick = () => qrMissing();
   const v = $('#qsV', d), say = (a, b) => qrShow('bad', a, b);
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return say('Trình duyệt này không mở được camera', 'Hãy dùng Chrome, Edge hoặc Safari bản mới.');
   let stream;
@@ -1693,6 +1707,9 @@ async function qrScan() {
   };
   loop();
 }
-Object.assign(ACT, { qrScan, qrPrint: qrPrintDlg });
+Object.assign(ACT, {
+  qrScan, qrAll() { qrSelect(true); }, qrNone() { qrSelect(false); },
+  async qrPrint() { try { await need('jsQR'); } catch (e) { return toast(e.message); } qrPrint(V.cls, qrIds()); }
+});
 </script>
 </body></html>
