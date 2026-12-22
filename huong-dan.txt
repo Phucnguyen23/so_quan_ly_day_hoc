@@ -1,0 +1,46 @@
+SỔ DẠY HỌC TIẾNG ANH: HƯỚNG DẪN CÀI
+
+LINK APP: https://phucnguyen23.github.io/so_quan_ly_day_hoc/so_quan_ly_day_hoc.html
+Mở bằng Chrome hoặc Edge trên laptop, bằng Chrome hoặc Safari trên điện thoại. Laptop và điện thoại dùng chung link này.
+Dữ liệu học sinh nằm trên Google Sheet của bạn, không nằm trên trang web. Trình duyệt giữ một bản tạm, nên mất mạng vẫn chấm và nhập được, có mạng lại sẽ tự đồng bộ.
+Khi chia sẻ app cho đồng nghiệp, chỉ gửi link. Đừng gửi link /exec và mã bí mật của bạn, vì ai có hai thứ đó thì xem và sửa được dữ liệu học sinh của bạn.
+
+A. MỞ APP TRÊN MỘT MÁY MỚI (đã cài Google Sheet ở phần B)
+1. Mở link app.
+2. Ở ô "Kết nối Google Sheets", dán link Web app (kết thúc bằng /exec) và mã bí mật, bấm "Kết nối".
+3. Chờ app tải dữ liệu về. Mỗi máy chỉ làm một lần.
+Trên điện thoại: mở link, kết nối như trên, rồi bấm Add to Home screen để mở nhanh như một app.
+
+B. CÀI GOOGLE SHEET LẦN ĐẦU (làm một lần)
+1. Tạo Google Sheet mới, đặt tên tuỳ ý.
+2. Vào Extensions > Apps Script.
+3. Ở file Code.gs: xoá hết nội dung, dán toàn bộ nội dung file 1-Code.gs.txt.
+4. Tìm dòng MA_BI_MAT, đổi DOI-MA-NAY thành mã riêng của bạn (nên từ 10 kí tự trở lên, khó đoán).
+5. Bấm dấu + cạnh Files > HTML, đặt tên đúng là Index. Dán toàn bộ nội dung file 2-Index.html.txt. (Bước này để link /exec cũ vẫn mở được app; nếu chỉ dùng link app ở trên thì có thể bỏ qua.)
+6. Bấm Save project.
+7. Bấm Deploy > New deployment. Ở Select type chọn Web app.
+   Execute as: Me. Who has access: Anyone. Bấm Deploy.
+8. Bấm Authorize access, chọn tài khoản của bạn. Nếu Google báo "Google hasn't verified this app": bấm Advanced > Go to ... (unsafe) > Allow. Đây là script của chính bạn.
+9. Copy link Web app (kết thúc bằng /exec), rồi làm phần A.
+10. Lần đầu, Sheet còn trống: bấm "Nạp danh sách từ file vnEdu" (tải file sổ điểm các môn từ vnEdu, tên thường bắt đầu bằng so_diem_cac_mon_toi_day), hoặc "Nạp từ file .json" nếu đã có dữ liệu cũ.
+
+Các trang Học sinh, Điểm, Nợ bài, Nộp bài trong Google Sheet chỉ để xem. Sửa trực tiếp ở đó không có tác dụng.
+Đừng xoá trang ẩn _du_lieu.
+Muốn có bản sao trên máy: vào Thiết lập > Tải bản sao lưu.
+
+C. KHI CẬP NHẬT MÃ APPS SCRIPT SAU NÀY
+Dán mã mới rồi vào Deploy > Manage deployments > Edit (bút chì) > Version: New version > Deploy. Link giữ nguyên.
+
+D. CHUYỂN TIẾP DỮ LIỆU TỪ HAI APP CŨ
+Nếu còn nhập thêm ở app cũ: vào Thiết lập > Nạp từ app cũ, chọn cùng lúc file .json của hai app. Ô nào sửa sau thì được giữ. Nạp lại nhiều lần không bị trùng.
+
+E. XUẤT ĐIỂM LÊN VNEDU
+Trước khi xuất, nhập điểm ở tab Điểm. Ở kì cuối, chọn "Nhập điểm theo" cạnh nút Undo: "Từng kĩ năng" (gõ điểm Nghe, Đọc, Viết, Nói) hoặc "Điểm tổng" (chỉ gõ một điểm trên 10). Lớp nào cũng chọn được.
+1. Vào vnEdu, tải file Excel sổ điểm của đúng kì cần nhập.
+2. Trong app trên laptop, bấm nút đỏ "Xuất vnEdu" ở thanh trên cùng, chọn file vừa tải.
+3. App tự nhận ra kì, điền cho tất cả các lớp và tải về một file mới có chữ "da nhap". File gốc giữ nguyên.
+4. Lên vnEdu, import file "da nhap" rồi kiểm tra lại vài em. Lần đầu nên thử với một lớp.
+Em chưa nhập đủ điểm sẽ để trống, nhập thêm rồi xuất lại được.
+Em không dự kiểm tra cuối kì (chuyển đi, chuyển về...) thì gõ / hoặc \ vào ô điểm của kì đó. Em này không tính vào thống kê, file vnEdu để trống ô của em, kì khác vẫn nhập bình thường.
+
+Người thực hiện ý tưởng: Nguyễn Quang Phúc, quangphuc.ag@gmail.com, 0975 001 720
