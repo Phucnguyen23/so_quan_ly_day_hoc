@@ -277,7 +277,7 @@ table.help{padding:0;border-collapse:collapse;min-height:0}.help th{font-size:1e
 .qpick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.qpick button{font-size:1.4em;font-weight:700;padding:14px 8px;border:3px solid var(--bd);border-radius:12px;white-space:normal;line-height:1.2}
 .qpick button.on{background:var(--ac);border-color:var(--ac);color:var(--onac)}.qpick button.on[data-qm=sbt]{background:var(--th);border-color:var(--th)}.qpick button.on::before{content:"✓ "}
 .qrv select.big{font-size:1.2em;padding:8px 12px;width:100%}.qrv .go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font-size:1.3em;font-weight:700;padding:14px;margin:16px 0 10px;border-radius:12px}.go svg,.cam svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}.go svg{width:30px;height:30px}
-.qrv .lst{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:5px 9px;columns:2 180px}.qrv .lst label{display:block;break-inside:avoid;padding:4px 0}
+.qrv .cls{margin:0 0 8px;flex-wrap:wrap}.qrv .lst{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:5px 9px;columns:2 180px}.qrv .lst label{display:block;break-inside:avoid;padding:4px 0}
 #qscan{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#000;color:#fff;overflow:hidden}
 #qscan::backdrop{background:#000}
 #qscan video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -288,6 +288,7 @@ table.help{padding:0;border-collapse:collapse;min-height:0}.help th{font-size:1e
 #qscan .qtop .r>*{font-size:1.1em;padding:7px 12px}#qscan .qtop select option{color:#000}
 #qscan .qmsg{position:absolute;left:12px;right:12px;top:calc(44% + min(31vw,150px) + 12px);max-width:520px;margin:auto;border-radius:12px;padding:10px 14px;border:2px solid;display:flex;flex-direction:column}
 #qscan .qmsg b{font-size:1.35em;line-height:1.25}#qscan .qmsg small{font-size:.95em;font-weight:700}
+#qscan .qmsg:has(button){top:max(150px,24%);z-index:1}#qscan .qmsg button{margin-top:9px;padding:11px;font-size:1.1em;font-weight:700;background:#7a0d0d;border-color:#7a0d0d;color:#fff}
 #qscan .qmsg.ok{background:#dff3e5;color:#0b5f2a;border-color:#0b5f2a}#qscan .qmsg.ok b{color:#063d1b}
 #qscan .qmsg.same{background:#eef1f3;color:#1d2731;border-color:#8a99a3}
 #qscan .qmsg.bad{background:#fbd5d5;color:#7a0d0d;border-color:#a51414}
@@ -1153,7 +1154,7 @@ function bar2() {
   return subTab() + pidSeg() + '<span class="sp"></span>' + UT;
 }
 function classBar() {
-  if (V.view === 'set' || V.view === 'stat' || (V.view === 'mark' && V.mk === 'c')) return '';
+  if (V.view === 'set' || V.view === 'stat' || V.view === 'qr' || (V.view === 'mark' && V.mk === 'c')) return '';
   const l = classNames().filter(x => !hwOnly() || hasHw(x));
   return `<div class="cls">${l.map(x => `<button data-cls="${esc(x)}" class="${x === V.cls ? 'on' : ''}">${esc(x)}</button>`).join('')}</div>`;
 }
@@ -1291,6 +1292,7 @@ document.addEventListener('click', e => {
 document.addEventListener('change', e => {
   const t = e.target, d = t.dataset;
   if (d.qp) { t.checked ? QP.off.delete(d.qp) : QP.off.add(d.qp); return qrCount(); }
+  if (d.qu != null) { V.qrUnit = t.value; return saveV(); }
   if (d.unit != null) { V.unit[V.cls] = t.value; return render(); }
   if (d.from != null) { V.from = +t.value; if (V.to < V.from) V.to = V.from; return render(true); }
   if (d.to != null) { V.to = +t.value === C().units.length ? 99 : +t.value; if (V.from > V.to) V.from = V.to; return render(true); }
@@ -1586,16 +1588,21 @@ function qrPick(t) {
   if (!QS) return render(true);
   QS.last = ''; $('#qscan').dataset.mix = t; $('#qscan .aim b').textContent = QR_LAB[t]; qrSum(); qrMissing(true);
 }
+/* Quét không cần chọn lớp (mã cho biết em nào, lớp nào) nên unit cũng chọn chung cho mọi lớp */
+const qrClasses = () => classNames().filter(hasHw);
+function qrUnits() { const m = new Map(); for (const x of qrClasses()) for (const u of DB.classes[x].units) if (!m.has(u.id)) m.set(u.id, u); return [...m.values()]; }
+function qrUnit() { const l = qrUnits(); return l.find(u => u.id === V.qrUnit) || l.find(u => u.id === curUnit(qrClasses()[0]).id); }
+const qrUnitOpts = () => { const u = qrUnit(); return qrUnits().map(x => `<option value="${x.id}" ${x.id === u.id ? 'selected' : ''}>${esc(x.name)}</option>`).join(''); };
 let QP = { cls: null, off: new Set() }; // các em không in nhãn
 function vQr() {
-  const c = C(), st = actives(c), u = curUnit(), k = qrMix(), n = colStat(V.cls, u.id + '|' + k), skip = u.cols[k]?.skip;
+  const st = actives(C());
   if (QP.cls !== V.cls) QP = { cls: V.cls, off: new Set() };
   return `<div class="qrv"><section class="box pad"><h2>Quét nộp bài</h2>
     <h3>1. Đang thu gì?</h3>${qrPickHtml()}
-    <h3>2. Unit nào?</h3><select class="big" data-unit aria-label="Unit">${c.units.map(x => `<option value="${x.id}" ${x === u ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select>
+    <h3>2. Unit nào?</h3><select class="big" data-qu aria-label="Unit">${qrUnitOpts()}</select>
     <button class="pri go" data-act="qrScan"><svg viewBox="0 0 24 24"><path d="${CAM}"/></svg>Bắt đầu quét</button>
-    <p>Lớp <b>${esc(V.cls)}</b>, ${esc(u.name)}, ${QR_LAB[k]}: ${skip ? 'đang để <b>không kiểm</b>. Bật lại ở tab Nộp bài.' : `đã nộp <b>${n.x + n.t}/${n.n}</b>`}</p><p class="sm mute">Quét được mọi lớp, app tự nhận ra em thuộc lớp nào.</p></section>
-  ${isPhone() ? '' : `<section class="box pad"><h2>In nhãn lớp ${esc(V.cls)}</h2><p class="mute">Mỗi em một mã, dùng chung cho vở và sách bài tập. Nhãn bị mất thì chỉ chọn em đó rồi in lại, mã vẫn như cũ.</p>
+    <p class="mute">Không cần chọn lớp: app đọc mã và tự ghi đúng em, đúng lớp.</p></section>
+  ${isPhone() ? '' : `<section class="box pad"><h2>In nhãn</h2><div class="cls">${qrClasses().map(x => `<button data-cls="${esc(x)}" class="${x === V.cls ? 'on' : ''}">${esc(x)}</button>`).join('')}</div><p class="mute">Mỗi em một mã, dùng chung cho vở và sách bài tập. Nhãn bị mất thì chỉ chọn em đó rồi in lại, mã vẫn như cũ.</p>
     <div class="row"><button data-act="qrAll">Chọn hết</button><button data-act="qrNone">Bỏ hết</button><b id="qrn"></b></div>
     <div class="lst" id="qrl">${st.map(s => `<label><input type="checkbox" data-qp="${s.id}" ${QP.off.has(s.id) ? '' : 'checked'}> ${esc(full(s))}</label>`).join('')}</div>
     <div class="row"><button class="pri" data-act="qrPrint" id="qrgo">In nhãn</button></div>
@@ -1640,75 +1647,98 @@ function qrHit(text) {
   return 'ghi ' + LAB[t1];
 }
 /* big, small là HTML đã an toàn (tên học sinh đã qua esc) */
-function qrShow(cls, big, small) {
+function qrShow(cls, big, small, retry) {
   const e = $('#qsMsg'); if (!e) return;
-  e.className = 'qmsg ' + cls; e.innerHTML = `<b>${big}</b>${small ? `<small>${small}</small>` : ''}`;
+  e.className = 'qmsg ' + cls; e.innerHTML = `<b>${big}</b>${small ? `<small>${small}</small>` : ''}${retry ? '<button data-act="qrCam">Mở lại camera</button>' : ''}`;
   qrSum();
 }
 function qrSum() {
   const s = $('#qsSum'); if (!s || !QS) return;
-  const c = DB.classes[QS.cls], u = c && c.units.find(x => x.id === QS.unit);
-  if (!u) { s.innerHTML = ''; return; }
-  const k = qrMix(), x = colStat(QS.cls, u.id + '|' + k);
+  const c = DB.classes[QS.cls], u = c && c.units.find(x => x.id === QS.unit), k = qrMix();
+  $('#qsMis').hidden = !u; // chưa quét cuốn nào thì chưa biết lớp
+  if (!u) { s.innerHTML = `<div class="c">${esc(QS.unitName)} · ${QR_LAB[k]}</div>`; return; }
+  const x = colStat(QS.cls, u.id + '|' + k);
   s.innerHTML = `<div class="c">Lớp ${esc(QS.cls)} · ${esc(u.name)} · ${QR_LAB[k]} ${u.cols[k]?.skip ? 'không kiểm' : `${x.x + x.t}/${x.n}`}</div><ol>${QS.log.slice(0, 4).map(l => `<li>${l.nm}: ${esc(l.txt)}</li>`).join('')}</ol>`;
 }
 /* keep: chỉ vẽ lại nếu danh sách đang mở */
 function qrMissing(keep) {
-  const p = $('#qsMiss'), c = DB.classes[QS.cls], u = c.units.find(x => x.id === QS.unit); if (!u || (keep === true && p.hidden)) return;
+  const p = $('#qsMiss'), c = DB.classes[QS.cls], u = c && c.units.find(x => x.id === QS.unit); if (!u) { p.hidden = true; return; }
+  if (keep === true && p.hidden) return;
   if (keep !== true) p.hidden = !p.hidden;
   const t = qrMix(), l = u.cols[t]?.skip ? null : actives(c).filter(s => !hwRec(QS.cls, u.id + '|' + t, s.id).s);
   p.innerHTML = `<b>Lớp ${esc(QS.cls)} · ${esc(u.name)} · ${QR_LAB[t]}: ${!l ? 'không kiểm' : l.length ? l.length + ' em chưa nộp' : 'đủ cả lớp'}</b>${l && l.length ? '<br>' + l.map(qrName).join(', ') : ''}`;
 }
+/* ----- camera: có máy chờ mãi không trả lời hoặc trả về hình trống, nên thử lần lượt nhiều cách và luôn báo rõ ----- */
+const QR_CAM = [{ facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }, { facingMode: 'environment' }, true];
+const qrWait = ms => new Promise(r => setTimeout(r, ms));
+const qrLimit = (p, ms) => Promise.race([p, qrWait(ms).then(() => { throw new Error('quá lâu'); })]);
+const qrOff = s => s && s.getTracks().forEach(t => t.stop());
+async function qrCam() {
+  const q = QS, v = $('#qsV'); if (!q || !v) return;
+  const me = q.cam = (q.cam || 0) + 1, live = () => QS === q && q.cam === me; // bấm "Mở lại" thì lượt cũ tự bỏ
+  qrOff(q.stream); q.stream = null; v.srcObject = null; q.ready = false;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return qrShow('bad', 'Trình duyệt này không mở được camera', 'Hãy mở link app bằng Chrome bản mới.');
+  qrShow('wait', 'Đang mở camera…', 'Nếu điện thoại hỏi quyền dùng camera, chọn Allow (Cho phép).');
+  let perm = ''; try { navigator.permissions.query({ name: 'camera' }).then(p => perm = p.state, () => { }); } catch (e) { }
+  const slow = setTimeout(() => { if (live()) qrShow('bad', 'Camera chưa trả lời', (perm === 'granted' ? 'Đóng các app và tab khác đang dùng camera' : 'Tìm câu hỏi xin quyền camera trên màn hình và chọn Allow (Cho phép)') + ', rồi bấm Mở lại camera. Vẫn không được thì mở link app bằng Chrome.', true); }, 6000);
+  let err = '';
+  for (const video of QR_CAM) {
+    let s; try { s = await navigator.mediaDevices.getUserMedia({ video, audio: false }); } catch (e) { err = (e && e.name) || 'Error'; }
+    if (!live()) { clearTimeout(slow); return qrOff(s); }
+    if (!s) { if (err === 'NotAllowedError' || err === 'NotFoundError') break; continue; }
+    clearTimeout(slow); q.stream = s; v.muted = true; v.srcObject = s; v.play().catch(() => { }); // không chờ play(): có máy không bao giờ trả lời
+    for (let i = 0; i < 40 && live() && !(v.videoWidth && v.readyState >= 2); i++) await qrWait(100);
+    if (!live()) return;
+    if (v.videoWidth && v.readyState >= 2) { q.ready = true; return qrShow('wait', 'Sẵn sàng quét', 'Đưa nhãn QR vào khung, giữ yên khoảng 1 giây.'); }
+    err = 'NoPicture'; qrOff(s); q.stream = null;
+  }
+  clearTimeout(slow);
+  if (err === 'NotAllowedError') return qrShow('bad', 'Chưa được phép dùng camera', 'Bấm hình ổ khoá cạnh địa chỉ trang, mở mục Permissions (Quyền), cho phép Camera, rồi bấm Mở lại camera.', true);
+  qrShow('bad', err === 'NotFoundError' ? 'Không thấy camera trên máy này' : 'Không mở được camera', `Đóng các app và tab khác đang dùng camera rồi thử lại, hoặc mở link app bằng Chrome. (Mã lỗi: ${esc(err)})`, true);
+}
+// khoá màn hình hoặc sang app khác rồi quay lại: camera bị tắt thì mở lại
+document.addEventListener('visibilitychange', () => { if (!document.hidden && QS && QS.stream && QS.stream.getTracks().some(t => t.readyState === 'ended')) qrCam(); });
+
 async function qrScan() {
-  const cls = V.cls && hasHw(V.cls) ? V.cls : classNames().find(hasHw); if (!cls) return toast('Chưa có lớp 3, 4, 5 nào để quét');
-  const c = DB.classes[cls], u = curUnit(cls), t = qrMix();
-  QS = { cls, unit: u.id, unitName: u.name, log: [], run: true, last: '', lastT: 0 };
+  if (!qrClasses().length) return toast('Chưa có lớp 3, 4, 5 nào để quét');
+  const u = qrUnit(), t = qrMix();
+  QS = { cls: null, unit: u.id, unitName: u.name, log: [], run: true, last: '', lastT: 0 };
   try { QS.ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { }
   qrKey();
   const d = document.createElement('dialog'); d.id = 'qscan'; d.dataset.mix = t;
-  d.innerHTML = `<video id="qsV" playsinline muted></video><div class="aim"><b>${QR_LAB[t]}</b></div>
-  <div class="qtop"><div class="r"><select id="qsU" aria-label="Unit">${c.units.map(x => `<option value="${x.id}" ${x.id === u.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select><span class="sp"></span><button id="qsX">✕ Đóng</button></div>${qrPickHtml()}</div>
-  <div id="qsMsg" class="qmsg wait"><b>Đang mở camera…</b><small>Đưa nhãn QR vào khung, giữ yên khoảng 1 giây.</small></div>
+  d.innerHTML = `<video id="qsV" autoplay playsinline muted></video><div class="aim"><b>${QR_LAB[t]}</b></div>
+  <div class="qtop"><div class="r"><select id="qsU" aria-label="Unit">${qrUnitOpts()}</select><span class="sp"></span><button id="qsX">✕ Đóng</button></div>${qrPickHtml()}</div>
+  <div id="qsMsg" class="qmsg wait"></div>
   <div class="qbot"><div id="qsSum"></div><div class="r"><button id="qsUndo">Undo</button><button id="qsMis">Em nào chưa nộp?</button></div><div id="qsMiss" hidden></div></div>`;
   document.body.appendChild(d); d.showModal(); qrSum();
-  const stop = () => { if (!QS) return; QS.run = false; if (QS.stream) QS.stream.getTracks().forEach(t => t.stop()); try { QS.ac && QS.ac.close(); } catch (e) { } QS = null; d.remove(); render(true); };
-  d.addEventListener('close', stop); $('#qsX', d).onclick = () => d.close();
-  $('#qsU', d).onchange = e => { QS.unit = e.target.value; QS.unitName = e.target.selectedOptions[0].text; V.unit[cls] = QS.unit; QS.last = ''; qrSum(); qrMissing(true); };
+  const q = QS, stop = () => { if (!q.run) return; q.run = false; qrOff(q.stream); try { q.ac && q.ac.close(); } catch (e) { } d.remove(); if (QS === q) { QS = null; render(true); } };
+  d.addEventListener('close', stop); $('#qsX', d).onclick = () => { d.close(); stop(); };
+  $('#qsU', d).onchange = e => { QS.unit = e.target.value; QS.unitName = e.target.selectedOptions[0].text; V.qrUnit = QS.unit; saveV(); QS.last = ''; qrSum(); qrMissing(true); };
   $('#qsUndo', d).onclick = () => { const i = QS.log.findIndex(l => l.undo); if (i < 0) return toast('Chưa có gì để Undo'); undo(); QS.log.splice(i, 1); QS.last = ''; qrShow('wait', 'Đã trả lại lượt quét vừa rồi'); };
   $('#qsMis', d).onclick = () => qrMissing();
-  const v = $('#qsV', d), say = (a, b) => qrShow('bad', a, b);
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return say('Trình duyệt này không mở được camera', 'Hãy dùng Chrome, Edge hoặc Safari bản mới.');
-  let stream;
-  try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false }); }
-  catch (e) {
-    const n = e && e.name;
-    return say(n === 'NotAllowedError' ? 'Chưa được phép dùng camera' : n === 'NotFoundError' ? 'Không thấy camera trên máy này' : 'Không mở được camera',
-      n === 'NotAllowedError' ? 'Bấm biểu tượng ổ khoá hoặc camera cạnh thanh địa chỉ, chọn Allow (Cho phép), rồi bấm Quét QR lại.' : 'Thử đóng các app khác đang dùng camera rồi mở lại.');
-  }
-  if (!QS) { stream.getTracks().forEach(t => t.stop()); return; } // đã đóng trong lúc chờ camera
-  QS.stream = stream; v.srcObject = stream; try { await v.play(); } catch (e) { }
-  let det = null;
-  try { if ('BarcodeDetector' in window && (await BarcodeDetector.getSupportedFormats()).includes('qr_code')) det = new BarcodeDetector({ formats: ['qr_code'] }); } catch (e) { det = null; }
-  if (!det) try { await need('jsQR'); } catch (e) { return say('Chưa quét được', e.message); }
-  if (!QS) return;
-  qrShow('wait', 'Sẵn sàng quét', 'Đưa nhãn QR vào khung, giữ yên khoảng 1 giây.');
+  const v = $('#qsV', d); qrCam();
+  // bộ đọc mã có sẵn của máy; không có, treo hoặc báo lỗi thì chuyển sang jsQR
+  let det = null, bad = 0;
+  try { if ('BarcodeDetector' in window && (await qrLimit(BarcodeDetector.getSupportedFormats(), 1500)).includes('qr_code')) det = new BarcodeDetector({ formats: ['qr_code'] }); } catch (e) { }
+  const js = async () => { det = null; try { await need('jsQR'); return true; } catch (e) { if (QS === q) qrShow('bad', 'Chưa quét được', e.message); } };
+  if (!det && !await js()) return;
   const cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
   const loop = async () => {
-    if (!QS || !QS.run) return;
+    if (QS !== q || !q.run) return;
     try {
-      if (v.readyState >= 2 && v.videoWidth) {
+      if (q.ready && v.readyState >= 2 && v.videoWidth) {
         let txt = null;
-        if (det) { const r = await det.detect(v); if (r.length) txt = r[0].rawValue; }
+        if (det) { const r = await qrLimit(det.detect(v), 2500); bad = 0; if (r.length) txt = r[0].rawValue; }
         else { const k = Math.min(1, 720 / Math.max(v.videoWidth, v.videoHeight)); cv.width = v.videoWidth * k | 0; cv.height = v.videoHeight * k | 0; cx.drawImage(v, 0, 0, cv.width, cv.height); const r = jsQR(cx.getImageData(0, 0, cv.width, cv.height).data, cv.width, cv.height, { inversionAttempts: 'dontInvert' }); if (r) txt = r.data; }
-        if (txt && QS) qrHit(txt);
+        if (txt && QS === q) qrHit(txt);
       }
-    } catch (e) { }
-    if (QS && QS.run) setTimeout(loop, det ? 90 : 140);
+    } catch (e) { if (det && ++bad >= 3 && !await js()) return; }
+    if (QS === q && q.run) setTimeout(loop, det ? 90 : 140);
   };
   loop();
 }
 Object.assign(ACT, {
-  qrScan, qrAll() { qrSelect(true); }, qrNone() { qrSelect(false); },
+  qrScan, qrCam, qrAll() { qrSelect(true); }, qrNone() { qrSelect(false); },
   async qrPrint() { try { await need('jsQR'); } catch (e) { return toast(e.message); } qrPrint(V.cls, qrIds()); }
 });
 </script>

@@ -46,7 +46,7 @@ F. MÃ QR NỘP VỞ, SBT
 Mỗi em một mã, dùng chung cho vở và sách bài tập (SBT). Lúc quét bạn chọn đang thu Vở hay Sách bài tập.
 1. In nhãn: trên laptop, vào tab Mã QR, chọn lớp và các em cần in, bấm "In nhãn". Dùng giấy decal A4 24 nhãn (70 x 37 mm), khi in chọn khổ A4, tỉ lệ 100%.
 2. Dán nhãn lên bìa. Muốn dán cả vở và SBT thì in hai lần. Em nào mất nhãn thì in lại riêng em đó, mã vẫn như cũ.
-3. Khi chấm: trên laptop vào tab Mã QR, trên điện thoại bấm nút máy ảnh ở giữa thanh dưới. Chọn Vở hoặc Sách bài tập, chọn unit, rồi đưa từng cuốn vào khung camera, giữ yên khoảng 1 giây. App kêu bíp và hiện tên em vừa ghi. Khung màu xanh là đang quét Vở, màu vàng là Sách bài tập. Quét trùng chỉ ghi một lần. Quét nhầm thì bấm Undo.
+3. Khi chấm: trên laptop vào tab Mã QR, trên điện thoại bấm nút máy ảnh ở giữa thanh dưới. Không cần chọn lớp. Chọn Vở hoặc Sách bài tập, chọn unit, rồi đưa từng cuốn vào khung camera, giữ yên khoảng 1 giây. App kêu bíp và hiện tên em vừa ghi. Khung màu xanh là đang quét Vở, màu vàng là Sách bài tập. Quét trùng chỉ ghi một lần. Quét nhầm thì bấm Undo.
 4. Em nộp vở thiếu: vào tab Nộp bài, bấm vào ô Vở của em đó để đổi sang Thiếu. SBT chỉ có nộp hoặc chưa nộp.
 Lần đầu quét, trình duyệt hỏi quyền dùng camera: chọn Allow (Cho phép).
 Trong mã QR không có tên hay mã vnEdu của học sinh.
