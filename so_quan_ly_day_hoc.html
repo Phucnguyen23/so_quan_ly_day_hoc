@@ -132,7 +132,7 @@ h2{font-size:1.18em;margin:0 0 4px}h3{font-size:1em;margin:18px 0 6px}
 .row label{display:inline-flex;gap:5px;align-items:center}
 /* nổi */
 #pop{position:fixed;z-index:60;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 34px #0003;padding:12px;width:270px;max-width:calc(100vw - 16px)}
-#pop[hidden]{display:none}#pop textarea{width:100%;margin-top:8px}
+#pop[hidden]{display:none}#pop:has(.tagp){width:360px}.tagp .h{display:flex;justify-content:space-between;align-items:start;gap:10px;margin-bottom:10px}.tagp .h b{font-size:1.15em}.tagp .chip{font-size:1em;padding:8px 13px;margin:0 6px 7px 0;min-height:40px}#pop textarea{width:100%;margin-top:8px}
 #pop .menu{display:grid;gap:5px;margin-top:8px}#pop .menu button{text-align:left;white-space:normal}
 #veil{position:fixed;inset:0;background:var(--veil);z-index:40}#veil[hidden]{display:none}
 #side{position:fixed;right:0;top:0;bottom:0;width:400px;max-width:100vw;background:var(--card);z-index:50;overflow:auto;padding:16px 18px;box-shadow:-8px 0 30px #0002}
@@ -242,7 +242,7 @@ button.chip.hnc{border:1px dashed var(--hn-s);color:var(--ink)}.chip.hnc.on{back
 .mv{cursor:grab;touch-action:none;user-select:none}.seat.no.mv{cursor:default}.lift{opacity:.35}.over{outline:2px dashed var(--ac)!important;outline-offset:1px}.ghost{position:fixed;z-index:80;pointer-events:none;transform:translate(-50%,-60%);background:var(--ac);color:var(--onac);border-radius:8px;padding:6px 12px;font-weight:700;box-shadow:0 6px 18px #0004}
 .tray{min-height:44px;padding:8px;border:1px dashed var(--bd);border-radius:10px}.tools{margin-bottom:8px}.tools .row{margin-bottom:0}
 .lock{display:inline-flex;align-items:center;gap:6px}.lock svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.lock.open{background:var(--th-s);border-color:var(--th-b);color:var(--th)}
-tr.hit td.nm{box-shadow:inset 4px 0 0 var(--ac)}
+
 /* giới tính, cả năm, thống kê, hướng dẫn */
 .seg.gt button{padding:1px 8px;font-size:.84em}.yr td,.yr th{padding:0 12px!important}.yr th{padding:7px 12px!important}
 .tb.num .pb{border-left:1px solid var(--line)}.pts td,.pts th{text-align:center}.pts td:first-child,.pts th:first-child{text-align:left}
@@ -811,7 +811,7 @@ function vSeat() {
   ${op ? `<div class="box pad tools"><b>Đang mở khoá.</b> Kéo tên sang chỗ khác để đổi chỗ, hoặc bấm em này rồi bấm chỗ kia.<div class="row">${[['rows', 'Số hàng', 15], ['blocks', 'Số dãy', 6], ['per', 'Chỗ mỗi bàn', 4]].map(([f, t, mx]) => `<label>${t} <input type="number" min="1" max="${mx}" value="${S[f]}" data-lay="${f}" style="width:60px"></label>`).join('')}<label>Bàn giáo viên <select data-desk>${Object.entries(DESK).map(([k, t]) => `<option value="${k}" ${deskAt(S) === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label><button data-act="flip">Xoay sơ đồ 180°</button>${un.length ? `<button data-act="autoSeat">Xếp ${un.length} em chưa có chỗ theo danh sách</button>` : ''}</div></div>` : ''}
   ${op ? tray : ''}
   ${!op && !Object.keys(S.seats).length ? `<p>Lớp này chưa xếp chỗ. Bấm <b>Đã khoá</b> ở góc phải để mở khoá rồi xếp.</p>` : ''}
-  ${seatLayout(c, key => { const s = by[S.seats[key]]; return op ? `<button class="seat mv${s ? '' : ' no'}${sel === key ? ' sel' : ''}" data-seat="${key}">${s ? inner(s) : ''}</button>` : s ? `<button class="seat" data-go="${s.id}" title="${esc(full(s))}: mở tab Điểm ${PS[p]}">${inner(s)}</button>` : '<div class="seat no"></div>'; })}${op ? '' : tray}`;
+  ${seatLayout(c, key => { const s = by[S.seats[key]]; return op ? `<button class="seat mv${s ? '' : ' no'}${sel === key ? ' sel' : ''}" data-seat="${key}">${s ? inner(s) : ''}</button>` : s ? `<button class="seat" data-go="${s.id}" title="${esc(full(s))}: bấm để gắn tag">${inner(s)}</button>` : '<div class="seat no"></div>'; })}${op ? '' : tray}`;
 }
 function moveSeat(from, to) {
   if (from === to || to.startsWith('s:')) { sel = null; return render(true); }
@@ -837,9 +837,10 @@ document.addEventListener('pointerdown', e => {
   const end = ev => { document.removeEventListener('pointermove', mv); document.removeEventListener('pointerup', end); document.removeEventListener('pointercancel', end); if (!g) return; g.remove(); dragged = true; setTimeout(() => dragged = false, 50); const o = ev.type === 'pointerup' && at2(ev); m.classList.remove('lift'); over?.classList.remove('over'); if (o) moveSeat(from, o.dataset.seat); };
   document.addEventListener('pointermove', mv, { passive: false }); document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
 });
-function goMark(id) {
-  V.view = 'mark'; V.mk = 'p'; V.pid = datePid(); render();
-  const tr = $(`tr[data-row="${CSS.escape(id)}"]`); if (!tr) return; tr.classList.add('hit'); tr.scrollIntoView({ block: 'center' }); const i = tr.querySelector('input[data-f]'); if (i) { i.focus({ preventScroll: true }); i.select(); }
+/* bấm tên trong Sơ đồ lớp: gắn tag ngay tại chỗ, cho kì hiện tại theo ngày (đúng kì mà sơ đồ đang hiện tag) */
+function tagPop(id) {
+  const s = C().students.find(x => x.id === id), b = $(`#main [data-go="${CSS.escape(id)}"]`), p = datePid(); if (!s || !b) return;
+  showPop(`<div class="tagp"><div class="h"><div><b>${esc(full(s))}</b><div class="mute sm">Đặc điểm ${PS[p]}, bấm để bật hoặc tắt</div></div><button data-act="pop0">Xong</button></div>${tagBtns(V.cls, id, p)}</div>`, b);
 }
 function colMenu(k, anchor) {
   const c = C(), { col, label } = colOf(c, k), s = colStat(V.cls, k);
@@ -998,8 +999,8 @@ const defs = ids => DB.tagDefs.filter(t => ids.includes(t.id));
 const tagList = (cls, id, pid = V.pid) => { const cur = tagP(cls, pid, id), old = PV[pid] ? tagP(cls, PV[pid], id) : []; return defs(cur).map(t => ({ ...t, now: 1 })).concat(defs(old.filter(x => !cur.includes(x)))); };
 const tagChip = t => `<span class="chip ${t.now ? (t.g ? 'g' : 'w') : 'pv'}"${t.now ? '' : ` title="Từ ${PS[PV[V.pid]]}"`}>${esc(t.t)}</span>`;
 const tagChips = (cls, id) => tagList(cls, id).map(tagChip).join('');
-const tagBtns = (cls, id) => { const on = tagP(cls, V.pid, id), p = PV[V.pid], old = p ? tagP(cls, p, id) : []; return DB.tagDefs.map(t => { const o = on.includes(t.id), v = old.includes(t.id); return `<button class="chip ${t.g ? 'g' : 'w'}${o ? ' on' : ''}${v ? ' pv' : ''}" data-tag="${t.id}" data-tid="${id}" aria-pressed="${o}"${v ? ` title="${PS[p]} đã có tag này"` : ''}>${esc(t.t)}${v ? `<i>${PS[p]}</i>` : ''}</button>`; }).join('') + `<button class="chip hnc${isHN(cls, id) ? ' on' : ''}" data-hnt="${id}" aria-pressed="${isHN(cls, id)}" title="VIP: gắn một lần, áp dụng cho cả năm">VIP</button>`; };
-function setTag(id, tag) { const on = new Set(tagP(V.cls, V.pid, id)); on.has(tag) ? on.delete(tag) : on.add(tag); put([[['tags', V.cls + '@' + V.pid, id], { on: [...on] }]]); }
+const tagBtns = (cls, id, pid = V.pid) => { const on = tagP(cls, pid, id), p = PV[pid], old = p ? tagP(cls, p, id) : []; return DB.tagDefs.map(t => { const o = on.includes(t.id), v = old.includes(t.id); return `<button class="chip ${t.g ? 'g' : 'w'}${o ? ' on' : ''}${v ? ' pv' : ''}" data-tag="${t.id}" data-tid="${id}" data-tp="${pid}" aria-pressed="${o}"${v ? ` title="${PS[p]} đã có tag này"` : ''}>${esc(t.t)}${v ? `<i>${PS[p]}</i>` : ''}</button>`; }).join('') + `<button class="chip hnc${isHN(cls, id) ? ' on' : ''}" data-hnt="${id}" aria-pressed="${isHN(cls, id)}" title="VIP: gắn một lần, áp dụng cho cả năm">VIP</button>`; };
+function setTag(id, tag, pid) { const on = new Set(tagP(V.cls, pid, id)); on.has(tag) ? on.delete(tag) : on.add(tag); put([[['tags', V.cls + '@' + pid, id], { on: [...on] }]]); }
 /* 1–2 tag cạnh tên trong tab Điểm, còn lại nằm trong nút + */
 const miniTags = id => { const l = tagList(V.cls, id); return l.length ? `<span class="mini">${l.slice(0, 2).map(tagChip).join('')}${l.length > 2 ? `<button class="chip more" data-more="${id}" title="Xem tất cả tag">+${l.length - 2}</button>` : ''}</span>` : ''; };
 const gtBtn = s => `<span class="seg gt">${[['M', 'Nam'], ['F', 'Nữ']].map(([g, t]) => `<button data-gt="${g}|${s.id}" class="${s.gt === g ? 'on' : ''}">${t}</button>`).join('')}</span>`;
@@ -1186,7 +1187,7 @@ const about = () => `<p><b>${APP}</b><br>Người thực hiện ý tưởng: <b>
 /* ---------- hướng dẫn ---------- */
 const VN_STEPS = `<ol class="vs"><li>Vào vnEdu, tải file Excel sổ điểm của <b>đúng kì</b> cần nhập.</li><li>Chọn file đó ở đây. App tự nhận ra kì và điền cho tất cả các lớp.</li><li>App tải về một file mới, tên có thêm chữ <b>da nhap</b>. File gốc giữ nguyên.</li><li>Lên vnEdu, import file <b>da nhap</b> rồi kiểm tra lại vài em.</li></ol>`;
 const HELP = [
-  ['Sơ đồ lớp', 'Xem chỗ ngồi, sĩ số và tag của từng em.', 'Bấm tên học sinh để vào nhập điểm kì hiện tại. Bấm ổ khoá để mở, rồi kéo thả đổi chỗ.'],
+  ['Sơ đồ lớp', 'Xem chỗ ngồi, sĩ số và tag của từng em.', 'Bấm tên học sinh để gắn tag đặc điểm cho kì hiện tại, gắn được nhiều tag, xong thì bấm Xong hoặc bấm ra ngoài. Bấm ổ khoá để mở, rồi kéo thả đổi chỗ.'],
   ['Học sinh', 'Gắn tag đặc điểm cho từng em.', 'Chọn kì, bấm vào tag để bật hoặc tắt. Màu tím là tag của kì trước.'],
   ['Nộp bài', 'Theo dõi nộp vở và SBT (lớp 3, 4, 5).', 'Nhấp đúp vào ô (hoặc nhấp 1 lần, chọn cạnh nút Undo). Vở: ✓ là đã nộp, nhấp tiếp là Thiếu, nhấp nữa là trống. SBT chỉ có ✓ hoặc trống. Bấm chọn một ô rồi dùng phím: Space tick/bỏ tick, X là đã nộp, T là Thiếu (chỉ Vở), Delete để xoá, mũi tên để di chuyển. Trên điện thoại chỉ cần chạm.'],
   ['Điểm', 'Nhập điểm kiểm tra định kì, xếp loại và nhận xét.', 'Chọn kì, gõ điểm rồi Enter. Ở kì cuối, chọn Nhập điểm theo (cạnh nút Undo): Từng kĩ năng là gõ điểm Nghe, Đọc, Viết, Nói; Điểm tổng là chỉ gõ một điểm trên 10, dùng cho mọi khối lớp. App tự xếp loại và gợi ý nhận xét, bấm vào để sửa. Xong thì bấm nút đỏ Xuất vnEdu. Trên điện thoại chỉ xem mức của 4 kì và ghi chú. Em không dự kiểm tra cuối kì (chuyển đi...) thì gõ / vào ô điểm: không tính vào thống kê, xuất vnEdu để trống. Kì khác vẫn nhập bình thường.'],
@@ -1262,17 +1263,17 @@ document.addEventListener('click', e => {
   if (d.stat) { V.stat = d.stat; return render(); }
   if (d.ust) { const c = C(), i = c.units.indexOf(curUnit()) + +d.ust; V.unit[V.cls] = c.units[i].id; return render(true); }
   if (d.seat) return dragged ? undefined : clickSeat(d.seat);
-  if (d.go) return goMark(d.go);
+  if (d.go) return tagPop(d.go);
   if (d.gt) { const [g, id] = d.gt.split('|'); editClass(c => { const x = c.students.find(y => y.id === id); if (x.gt === g) delete x.gt; else x.gt = g; }); if (sideId) openSide(sideId); return; }
   if (d.mk) { if (PS[d.mk]) { V.pid = d.mk; V.mk = 'p'; } else V.mk = d.mk; return render(); }
   if (d.sem) { V.sem = d.sem; return render(); }
   if (d.stu) return openSide(d.stu);
-  if (d.tag) { setTag(d.tid, d.tag); const on = tagP(V.cls, V.pid, d.tid).includes(d.tag); $$(`[data-tag="${d.tag}"][data-tid="${d.tid}"]`).forEach(x => { x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); if (sideId || V.tagF || V.view === 'mark') render(true); return; }
+  if (d.tag) { setTag(d.tid, d.tag, d.tp); const on = tagP(V.cls, d.tp, d.tid).includes(d.tag); $$(`[data-tag="${d.tag}"][data-tid="${d.tid}"]`).forEach(x => { x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); if (sideId || V.tagF || V.view === 'mark' || V.view === 'seat') render(true); return; }
   if (d.ow) { const [x, k] = d.ow.split('|'), o = OWE.find(y => y[0] === k), l = oweStat(x).st.filter(q => o[2](q.o.length)).sort((a, b) => b.o.length - a.o.length); return showPop(`<b>Lớp ${esc(x)}, ${o[1].toLowerCase()}</b><div class="mute sm">${l.length} em</div><div class="nl">${l.map(q => `<div>${jump(x, q.s)}${q.o.length ? `<b>${q.o.length}</b>` : ''}</div>`).join('')}</div>`, b); }
   if (d.need) { const [x, k, p] = d.need.split('|'), c = DB.classes[x], l = actives(c).filter(q => effectiveNotes(notesOf(p, x)[q.id], marksOf(p, x)[q.id] || {}, c.grade).includes(k)); return showPop(`<b>Lớp ${esc(x)}, ${NOTE_SHORT[k]}</b><div class="mute sm">${PLABEL[p]}, ${l.length} em</div><div style="margin-top:6px;max-height:50vh;overflow:auto">${l.map(q => esc(full(q))).join('<br>')}</div>`, b); }
   if (d.hn) { const st = C().students.find(x => x.id === d.hn), h = hwInfo(V.cls, d.hn, V.pid), L = (k, t) => { const l = h.ow.filter(x => k ? x.s : !x.s); return l.length ? `<div style="margin-top:8px"><b>${t}</b><br>${l.map(x => `${esc(x.u.name)} ${LAB[x.t]}`).join(', ')}</div>` : ''; };
     return showPop(`<b>${esc(full(st))}</b><div class="mute sm">${PS[V.pid]}, Unit ${uRange(V.pid).join('–')}: đã kiểm ${h.cols} lượt</div>${L(0, 'Chưa nộp')}${L(1, 'Nộp nhưng thiếu')}`, b); }
-  if (d.hnt) { const r = clone(tagRec(V.cls, d.hnt)); if (r.hn) delete r.hn; else r.hn = 1; put([[['tags', V.cls, d.hnt], r]]); render(true); if (sideId) openSide(sideId); return; }
+  if (d.hnt) { const r = clone(tagRec(V.cls, d.hnt)); if (r.hn) delete r.hn; else r.hn = 1; put([[['tags', V.cls, d.hnt], r]]); render(true); if (sideId) openSide(sideId); else if (V.view === 'seat') tagPop(d.hnt); return; }
   if (d.more) return showPop(`<b>${esc(full(C().students.find(x => x.id === d.more)))}</b><div style="margin-top:8px">${tagList(V.cls, d.more).map(tagChip).join('')}</div>${PV[V.pid] ? `<div class="sm" style="margin-top:6px">Màu tím là tag của ${PS[PV[V.pid]]}.</div>` : ''}`, b);
   if (d.pidb) { V.pid = d.pidb; const k = sideId; render(!!k); if (k) openSide(k); return; }
   if (d.tf != null) { V.tagF = d.tf || null; return render(true); }
@@ -1340,7 +1341,7 @@ const ACT = {
   demo() { if (saveT) flush(); clearTimeout(FS.t); DEMO = true; DB = demoDoc(); undoS = []; CL = { pending: true }; FS.state = 'demo'; V = { ...V, view: 'seat', mk: 'p', lock: true, cls: '4 Mẫu', unit: {}, pid: 'ck1', tagF: null }; dlg.close(); render(); openHelp(); },
   demo0() { location.reload(); },
   wizVn() { if (noDemo()) return; pickVn(h => { if (classNames().length) wizSave(h); else okDlg('Chưa nạp được', h); }); },
-  undo, side0: closeSide, flip() { editClass(c => { c.seating.flip = !c.seating.flip; }); },
+  undo, side0: closeSide, pop0: () => hidePop(), flip() { editClass(c => { c.seating.flip = !c.seating.flip; }); },
   lock() { V.lock = !V.lock; sel = null; render(true); },
   autoSeat() { const un = unseated(C()).map(s => s.id); editClass(c => { const S = c.seating; for (let r = 0; un.length && r < 15; r++) { if (r >= S.rows) S.rows = r + 1; for (let k = 0; un.length && k < S.blocks * S.per; k++) if (!S.seats[`${r}-${k}`]) S.seats[`${r}-${k}`] = un.shift(); } }); },
   restM() { editClass(c => actives(c).forEach(s => { if (!s.gt) s.gt = 'M'; })); },
