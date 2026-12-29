@@ -274,8 +274,9 @@ table.help{padding:0;border-collapse:collapse;min-height:0}.help th{font-size:1e
 .mtb td.in.abs input{background:var(--sub);color:var(--ink);font-weight:800;text-align:center}
 /* Mã QR: nút, bảng in nhãn, màn hình quét */
 .qrv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px;max-width:1150px;align-items:start}.qrv h3{margin:14px 0 6px}
-.qpick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.qpick button{font-size:1.4em;font-weight:700;padding:14px 8px;border:3px solid var(--bd);border-radius:12px;white-space:normal;line-height:1.2}
-.qpick button.on{background:var(--ac);border-color:var(--ac);color:var(--onac)}.qpick button.on[data-qm=sbt]{background:var(--th);border-color:var(--th)}.qpick button.on::before{content:"✓ "}
+.qpick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.qpick button{font-size:1.25em;font-weight:700;padding:14px 4px;border:3px solid var(--bd);border-radius:12px;white-space:normal;line-height:1.2}
+/* Vở đủ xanh dương, Vở thiếu xanh lá nhạt, Workbook vàng. Màu đỏ chỉ để báo chuyện đặc biệt hoặc lỗi. */
+.qpick button.on{background:#93c5fd;border-color:#1d4ed8;color:#000}.qpick button.on[data-qm=thieu]{background:#bbf7d0;border-color:#15803d}.qpick button.on[data-qm=sbt]{background:#fcd34d;border-color:#a16207}.qpick button.on::before{content:"✓ "}
 .qrv select.big{font-size:1.2em;padding:8px 12px;width:100%}.qrv .go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font-size:1.3em;font-weight:700;padding:14px;margin:16px 0 10px;border-radius:12px}.go svg,.cam svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}.go svg{width:30px;height:30px}
 .qrv .cls{margin:0 0 8px;flex-wrap:wrap}.qrv .lst{max-height:46vh;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:5px 9px;columns:2 180px}.qrv .lst label{display:block;break-inside:avoid;padding:4px 0}
 #qscan{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#000;color:#fff;overflow:hidden}
@@ -289,16 +290,18 @@ table.help{padding:0;border-collapse:collapse;min-height:0}.help th{font-size:1e
 #qscan .qmsg{position:absolute;left:12px;right:12px;top:calc(44% + min(31vw,150px) + 12px);max-width:520px;margin:auto;border-radius:12px;padding:10px 14px;border:2px solid;display:flex;flex-direction:column}
 #qscan .qmsg b{font-size:1.35em;line-height:1.25}#qscan .qmsg small{font-size:.95em;font-weight:700}
 #qscan .qmsg:has(button){top:max(150px,24%);z-index:1}#qscan .qmsg button{margin-top:9px;padding:11px;font-size:1.1em;font-weight:700;background:#7a0d0d;border-color:#7a0d0d;color:#fff}
-#qscan .qmsg.ok{background:#dff3e5;color:#0b5f2a;border-color:#0b5f2a}#qscan .qmsg.ok b{color:#063d1b}
+#qscan .qmsg.ok{background:#dbeafe;color:#1e3a8a;border-color:#1d4ed8}
+#qscan .qmsg.thieu{background:#dcfce7;color:#14532d;border-color:#15803d}#qscan .qmsg.wb{background:#fef3c7;color:#713f12;border-color:#a16207}
+#qscan:has(.qmsg.bad) .aim{border-color:#ef4444}
 #qscan .qmsg.same{background:#eef1f3;color:#1d2731;border-color:#8a99a3}
 #qscan .qmsg.bad{background:#fbd5d5;color:#7a0d0d;border-color:#a51414}
 #qscan .qmsg.wait{background:#000a;color:#fff;border-color:#fff6}
 #qscan .qbot{position:absolute;left:0;right:0;bottom:0;background:#fff;color:#0f1820;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-radius:14px 14px 0 0;max-height:46vh;overflow:auto}
 #qscan .qbot .c{font-weight:800;color:#0f766e}#qscan .qbot ol{margin:6px 0;padding-left:20px}#qscan .qbot .r button{flex:1;background:#fff;color:#0f1820}
 #qscan #qsMiss{margin-top:8px;border-top:1px solid #c9d1d6;padding-top:6px}#qscan #qsMiss p{margin:6px 0}
-/* Vở màu xanh, Sách bài tập màu vàng: nhìn khung là biết đang quét gì */
-#qscan{--q:#5eead4}#qscan[data-mix=sbt]{--q:#fcd34d}#qscan .aim{border-color:var(--q);border-width:5px}#qscan .aim b{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-8px);background:var(--q);color:#000;font-size:1.25em;padding:2px 14px;border-radius:20px;white-space:nowrap}
-#qscan .qpick{max-width:560px;width:100%;margin:auto}#qscan .qpick button{font-size:1.35em;padding:11px 6px;border:3px solid #fff8;border-radius:12px}#qscan .qpick button.on{background:var(--q);border-color:var(--q);color:#000}
+/* nhìn màu khung là biết đang quét gì */
+#qscan{--q:#93c5fd}#qscan[data-mix=thieu]{--q:#bbf7d0}#qscan[data-mix=sbt]{--q:#fcd34d}#qscan .aim{border-color:var(--q);border-width:5px}#qscan .aim b{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-8px);background:var(--q);color:#000;font-size:1.25em;padding:2px 14px;border-radius:20px;white-space:nowrap}
+#qscan .qpick{max-width:560px;width:100%;margin:auto}#qscan .qpick button{font-size:1.2em;padding:12px 2px;border:3px solid #fff8;border-radius:12px}#qscan .qpick button.on{background:var(--q);border-color:var(--q);color:#000}
 /* Điện thoại: nút quét QR nổi giữa thanh dưới, tab con to cạnh nút Khoá */
 @media(max-width:760px){nav .cam,nav .cam:hover{position:relative;color:var(--ac);font-weight:700;background:none;justify-content:flex-end}.cam i{position:absolute;left:50%;bottom:21px;transform:translateX(-50%);width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:var(--ac);color:var(--onac);border:4px solid var(--card);box-shadow:0 3px 12px #0004}nav .cam svg{width:32px;height:32px}
 #main{padding-bottom:calc(92px + env(safe-area-inset-bottom))}#toast{bottom:96px}.seg.sub button{font-size:1.12em;font-weight:700;padding:8px 16px}.r2:has(.sub){gap:6px}.r2 .lock,.r2 .sub~[data-act=undo]{padding:8px 9px}.seat .mini .chip{font-size:0}}
@@ -1192,7 +1195,7 @@ const HELP = [
   ['Nộp bài', 'Theo dõi nộp vở và SBT (lớp 3, 4, 5).', 'Nhấp đúp vào ô (hoặc nhấp 1 lần, chọn cạnh nút Undo). Vở: ✓ là đã nộp, nhấp tiếp là Thiếu, nhấp nữa là trống. SBT chỉ có ✓ hoặc trống. Bấm chọn một ô rồi dùng phím: Space tick/bỏ tick, X là đã nộp, T là Thiếu (chỉ Vở), Delete để xoá, mũi tên để di chuyển. Trên điện thoại chỉ cần chạm.'],
   ['Điểm', 'Nhập điểm kiểm tra định kì, xếp loại và nhận xét.', 'Chọn kì, gõ điểm rồi Enter. Ở kì cuối, chọn Nhập điểm theo (cạnh nút Undo): Từng kĩ năng là gõ điểm Nghe, Đọc, Viết, Nói; Điểm tổng là chỉ gõ một điểm trên 10, dùng cho mọi khối lớp. App tự xếp loại và gợi ý nhận xét, bấm vào để sửa. Xong thì bấm nút đỏ Xuất vnEdu. Trên điện thoại chỉ xem mức của 4 kì và ghi chú. Em không dự kiểm tra cuối kì (chuyển đi...) thì gõ / vào ô điểm: không tính vào thống kê, xuất vnEdu để trống. Kì khác vẫn nhập bình thường.'],
   ['Thống kê', 'Xem kết quả học kì I và cả năm.', 'Có số em theo từng mức, từng con điểm và từng kĩ năng.'],
-  ['Mã QR', 'In nhãn và quét nộp vở, sách bài tập.', 'Mỗi em một mã, dùng chung cho vở và sách bài tập. In nhãn trên máy tính (giấy decal A4 24 nhãn). Khi chấm: chọn <b>Vở</b> hoặc <b>Sách bài tập</b>, chọn unit, bấm <b>Bắt đầu quét</b> rồi đưa từng cuốn vào camera. Trên điện thoại, bấm nút máy ảnh ở giữa. Em nộp thiếu thì vào tab Nộp bài, bấm ô Vở để đổi sang Thiếu.'],
+  ['Mã QR', 'In nhãn và quét nộp vở, sách bài tập.', 'Mỗi em một mã, dùng chung cho vở và sách bài tập. In nhãn trên máy tính (giấy decal A4 24 nhãn). Khi chấm: chọn <b>Vở đủ</b>, <b>Vở thiếu</b> hoặc <b>Workbook</b>, chọn unit, bấm <b>Bắt đầu quét</b> rồi đưa từng cuốn vào camera. Trên điện thoại, bấm nút máy ảnh ở giữa. Em đang Thiếu mà quét ở Vở đủ thì đổi thành đủ. Em đã đủ thì quét ở Vở thiếu không đổi, muốn đổi thì sửa ở tab Nộp bài.'],
   ['Thiết lập', 'Chọn nơi lưu dữ liệu, màu, tag, số unit.', 'Dữ liệu lưu trên máy. Muốn dùng nhiều máy hoặc điện thoại thì đồng bộ qua Google Drive.']];
 function openHelp() { showDlg(`<h2>Mỗi tab dùng để làm gì?</h2><table class="help">${HELP.map(([a, b, c]) => `<tr><th>${a}</th><td><b>${b}</b><br>${c}</td></tr>`).join('')}</table><div class="vnh"><h3>Xuất điểm lên vnEdu</h3><p>Bấm nút đỏ <b>Xuất vnEdu</b> ở thanh trên cùng (chỉ có trên máy tính).</p>${VN_STEPS}<p class="sm">Em nào chưa nhập đủ điểm thì app để trống, sau đó nhập thêm rồi xuất lại được. Lần đầu nên thử với một lớp.</p></div><p class="sm">Bấm nhầm thì bấm <b>Undo</b>. Chia sẻ app thì chỉ gửi link app. Đừng gửi link /exec, mã bí mật hay file .json vì có dữ liệu học sinh.</p><div class="row"><button class="pri" data-x>Đã hiểu</button></div>`); }
 function wizSave(rep) {
@@ -1546,8 +1549,10 @@ if (FS.ok) idb('readonly', s => s.get('h')).then(h => h && openHandle(h, false))
    Loại V (Vở), S (SBT) chỉ còn để đọc nhãn riêng đã in trước 22/12/2026.
    Mã em tính từ mã vnEdu cộng khoá riêng DB.meta.qk, nên không lộ tên hay mã vnEdu, và in lại vẫn ra đúng mã cũ.
    Quét chỉ ghi "đã nộp" (s: 'x') qua put(): có Undo và đồng bộ như bấm tay. */
-const QR_OWN = { V: 'vo', S: 'sbt' }, QR_LAB = { vo: 'Vở', sbt: 'Sách bài tập' };
-const qrMix = () => V.qrMix === 'sbt' ? 'sbt' : 'vo';
+const QR_OWN = { V: 'vo', S: 'sbt' }, QR_LAB = { vo: 'Vở', sbt: 'Workbook' };
+/* Ba nút trên màn quét. V.qrMix giữ nút đang chọn; qrMix() là loại bài: vo hoặc sbt */
+const QR_MODE = { vo: 'Vở đủ', thieu: 'Vở thiếu', sbt: 'Workbook' }, qrMode = () => QR_MODE[V.qrMix] ? V.qrMix : 'vo';
+const qrMix = () => qrMode() === 'sbt' ? 'sbt' : 'vo';
 function qrKey() {
   if (!DB.meta.qk) { const a = new Uint32Array(3); crypto.getRandomValues(a); setMeta({ qk: [...a].map(x => x.toString(36)).join('') }); changed(); }
   return DB.meta.qk;
@@ -1583,11 +1588,12 @@ function qrPrint(cls, ids) {
 }
 
 /* ----- tab Mã QR ----- */
-const qrPickHtml = () => `<div class="qpick">${CT.map(([t]) => `<button data-qm="${t}" class="${t === qrMix() ? 'on' : ''}" aria-pressed="${t === qrMix()}">${QR_LAB[t]}</button>`).join('')}</div>`;
+const qrPickHtml = () => `<div class="qpick">${Object.entries(QR_MODE).map(([t, l]) => `<button data-qm="${t}" class="${t === qrMode() ? 'on' : ''}" aria-pressed="${t === qrMode()}">${l}</button>`).join('')}</div>`;
 function qrPick(t) {
   V.qrMix = t; saveV(); $$('[data-qm]').forEach(b => { const on = b.dataset.qm === t; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   if (!QS) return render(true);
-  QS.last = ''; $('#qscan').dataset.mix = t; $('#qscan .aim b').textContent = QR_LAB[t]; qrSum(); qrMissing(true);
+  QS.lastT = Date.now(); // cuốn còn nằm trước camera lúc đổi nút thì không tính theo nút mới
+  $('#qscan').dataset.mix = t; $('#qscan .aim b').textContent = QR_MODE[t]; qrSum(); qrMissing(true);
 }
 /* Quét không cần chọn lớp (mã cho biết em nào, lớp nào) nên unit cũng chọn chung cho mọi lớp */
 const qrClasses = () => classNames().filter(hasHw);
@@ -1619,9 +1625,11 @@ function qrFind(code) {
   for (const cls of classNames()) { const s = DB.classes[cls].students.find(x => !x.off && qrCode(x.id) === code); if (s) return { cls, s }; }
   return null;
 }
-function qrBeep(ok) {
-  try { const a = QS && QS.ac; if (!a) return; const o = a.createOscillator(), g = a.createGain(); o.frequency.value = ok ? 1250 : 420; g.gain.value = .12; o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + (ok ? .09 : .22)); } catch (e) { }
-  try { navigator.vibrate && navigator.vibrate(ok ? 70 : [40, 60, 40]); } catch (e) { }
+/* tiếng: ok một tiếng cao, thieu hai tiếng, alert ba tiếng (chuyện cần để ý), bad một tiếng trầm */
+const QR_SND = { ok: [[1250, .09]], thieu: [[760, .1], [760, .1]], alert: [[1000, .08], [700, .08], [1000, .12]], bad: [[420, .22]] };
+function qrBeep(k) {
+  try { const a = QS && QS.ac; if (a) { let t = a.currentTime; for (const [f, d] of QR_SND[k]) { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = f; g.gain.value = .12; o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d); t += d + .06; } } } catch (e) { }
+  try { navigator.vibrate && navigator.vibrate(k === 'ok' ? 70 : k === 'thieu' ? [70, 60, 70] : [40, 60, 40, 60, 90]); } catch (e) { }
 }
 const qrName = s => isPhone() ? `${esc(lot(s))} <b>${esc(s.ten)}</b>` : `${esc(s.ho)} <b>${esc(s.ten)}</b>`;
 /* Ghi một mã vừa đọc được. Trả về chữ mô tả kết quả (dùng cả cho bài kiểm tra tự động). */
@@ -1631,21 +1639,26 @@ function qrHit(text) {
   if (raw === QS.last && t - QS.lastT < 2500) { QS.lastT = t; return 'trùng'; } // camera còn thấy cùng nhãn: bỏ qua lặng lẽ
   QS.last = raw; QS.lastT = t;
   const m = /^SDH:([VSC]):([0-9A-Z]{9})$/.exec(raw);
-  if (!m) { qrShow('bad', 'Mã này không phải nhãn của Sổ dạy học'); qrBeep(false); return 'lạ'; }
+  if (!m) { qrShow('bad', 'Mã này không phải nhãn của Sổ dạy học'); qrBeep('bad'); return 'lạ'; }
   const f = qrFind(m[2]);
-  if (!f) { qrShow('bad', 'Không tìm thấy em có mã này', 'Nhãn có thể in từ dữ liệu khác, hoặc em đã chuyển đi.'); qrBeep(false); return 'không thấy'; }
+  if (!f) { qrShow('bad', 'Không tìm thấy em có mã này', 'Nhãn có thể in từ dữ liệu khác, hoặc em đã chuyển đi.'); qrBeep('bad'); return 'không thấy'; }
   const c = DB.classes[f.cls], u = c.units.find(x => x.id === QS.unit);
-  if (!hasHw(f.cls) || !u) { qrShow('bad', `${esc(full(f.s))}, lớp ${esc(f.cls)}`, `Lớp này không có ${esc(QS.unitName)}.`); qrBeep(false); return 'không có unit'; }
+  if (!hasHw(f.cls) || !u) { qrShow('bad', `${esc(full(f.s))}, lớp ${esc(f.cls)}`, `Lớp này không có ${esc(QS.unitName)}.`); qrBeep('bad'); return 'không có unit'; }
   QS.cls = f.cls;
-  const t1 = QR_OWN[m[1]] || qrMix(), lab = QR_LAB[t1], k = u.id + '|' + t1, r = hwRec(f.cls, k, f.s.id), nm = qrName(f.s), col = (u.cols[t1] ||= {});
-  if (col.skip || r.s) {
-    const why = col.skip ? `${lab}: không kiểm` : r.s === 'thieu' ? `${lab} đang là Thiếu` : `${lab} đã ghi rồi`;
-    QS.log.unshift({ nm, txt: why }); qrShow(col.skip ? 'bad' : 'same', nm, why); qrBeep(false); return col.skip ? 'không kiểm' : 'đã có';
-  }
+  const t1 = QR_OWN[m[1]] || qrMix(), want = t1 === 'vo' && qrMode() === 'thieu' ? 'thieu' : 'x', lab = t1 === 'sbt' ? QR_LAB.sbt : want === 'x' ? 'Vở đủ' : 'Vở thiếu';
+  const k = u.id + '|' + t1, r = hwRec(f.cls, k, f.s.id), nm = qrName(f.s), col = (u.cols[t1] ||= {});
+  const note = (cls, snd, txt, small) => { QS.log.unshift({ nm, txt }); qrShow(cls, nm, small || txt); qrBeep(snd); };
+  if (col.skip) { note('bad', 'bad', `${QR_LAB[t1]}: không kiểm`); return 'không kiểm'; }
+  if (r.s === want) { note('same', 'bad', `${lab}: đã ghi rồi`); return 'đã có'; }
+  // Đủ không bao giờ tự thành Thiếu; Thiếu thành Đủ được (nộp bù). Cả hai đều báo màu đỏ để giáo viên để ý.
+  if (r.s === 'x') { note('bad', 'alert', 'giữ Đủ, không đổi sang Thiếu', 'Vở đang là ĐỦ, không đổi sang Thiếu.'); return 'giữ đủ'; }
   if (!col.date) { col.date = today(); touchClass(c); }
-  put([[['hw', f.cls, k, f.s.id], { ...r, s: 'x' }]]); qrBeep(true);
-  QS.log.unshift({ nm, txt: lab, undo: true }); qrShow('ok', nm, `✓ Đã ghi nộp ${lab} · lớp ${esc(f.cls)}`);
-  return 'ghi ' + LAB[t1];
+  put([[['hw', f.cls, k, f.s.id], { ...r, s: want }]]);
+  const up = r.s === 'thieu';
+  QS.log.unshift({ nm, txt: up ? 'Vở Thiếu → Đủ' : lab, undo: true });
+  if (up) { qrShow('bad', nm, `Vở: THIẾU → ĐỦ · lớp ${esc(f.cls)}. Nhầm thì bấm Undo.`); qrBeep('alert'); return 'thiếu thành đủ'; }
+  qrShow(want === 'x' ? t1 === 'sbt' ? 'wb' : 'ok' : 'thieu', nm, `✓ Đã ghi ${lab} · lớp ${esc(f.cls)}`); qrBeep(want === 'x' ? 'ok' : 'thieu');
+  return 'ghi ' + lab;
 }
 /* big, small là HTML đã an toàn (tên học sinh đã qua esc) */
 function qrShow(cls, big, small, retry) {
@@ -1657,9 +1670,9 @@ function qrSum() {
   const s = $('#qsSum'); if (!s || !QS) return;
   const c = DB.classes[QS.cls], u = c && c.units.find(x => x.id === QS.unit), k = qrMix();
   $('#qsMis').hidden = !u; // chưa quét cuốn nào thì chưa biết lớp
-  if (!u) { s.innerHTML = `<div class="c">${esc(QS.unitName)} · ${QR_LAB[k]}</div>`; return; }
+  if (!u) { s.innerHTML = `<div class="c">${esc(QS.unitName)} · ${QR_MODE[qrMode()]}</div>`; return; }
   const x = colStat(QS.cls, u.id + '|' + k);
-  s.innerHTML = `<div class="c">Lớp ${esc(QS.cls)} · ${esc(u.name)} · ${QR_LAB[k]} ${u.cols[k]?.skip ? 'không kiểm' : `${x.x + x.t}/${x.n}`}</div><ol>${QS.log.slice(0, 4).map(l => `<li>${l.nm}: ${esc(l.txt)}</li>`).join('')}</ol>`;
+  s.innerHTML = `<div class="c">Lớp ${esc(QS.cls)} · ${esc(u.name)} · ${QR_LAB[k]} ${u.cols[k]?.skip ? 'không kiểm' : k === 'vo' ? `đủ ${x.x}, thiếu ${x.t}, chưa nộp ${x.b}` : `${x.x}/${x.n}`}</div><ol>${QS.log.slice(0, isPhone() ? 2 : 4).map(l => `<li>${l.nm}: ${esc(l.txt)}</li>`).join('')}</ol>`;
 }
 /* keep: chỉ vẽ lại nếu danh sách đang mở */
 function qrMissing(keep) {
@@ -1702,19 +1715,20 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && QS
 
 async function qrScan() {
   if (!qrClasses().length) return toast('Chưa có lớp 3, 4, 5 nào để quét');
-  const u = qrUnit(), t = qrMix();
+  if (V.view !== 'qr' && qrMode() === 'thieu') V.qrMix = 'vo';
+  const u = qrUnit(), t = qrMode();
   QS = { cls: null, unit: u.id, unitName: u.name, log: [], run: true, last: '', lastT: 0 };
   try { QS.ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { }
   qrKey();
   const d = document.createElement('dialog'); d.id = 'qscan'; d.dataset.mix = t;
-  d.innerHTML = `<video id="qsV" autoplay playsinline muted></video><div class="aim"><b>${QR_LAB[t]}</b></div>
+  d.innerHTML = `<video id="qsV" autoplay playsinline muted></video><div class="aim"><b>${QR_MODE[t]}</b></div>
   <div class="qtop"><div class="r"><select id="qsU" aria-label="Unit">${qrUnitOpts()}</select><span class="sp"></span><button id="qsX">✕ Đóng</button></div>${qrPickHtml()}</div>
   <div id="qsMsg" class="qmsg wait"></div>
   <div class="qbot"><div id="qsSum"></div><div class="r"><button id="qsUndo">Undo</button><button id="qsMis">Em nào chưa nộp?</button></div><div id="qsMiss" hidden></div></div>`;
   document.body.appendChild(d); d.showModal(); qrSum();
-  const q = QS, stop = () => { if (!q.run) return; q.run = false; qrOff(q.stream); try { q.ac && q.ac.close(); } catch (e) { } d.remove(); if (QS === q) { QS = null; render(true); } };
+  const q = QS, stop = () => { if (!q.run) return; q.run = false; qrOff(q.stream); try { q.ac && q.ac.close(); } catch (e) { } d.remove(); if (QS === q) { QS = null; if (qrMode() === 'thieu') V.qrMix = 'vo'; render(true); } };
   d.addEventListener('close', stop); $('#qsX', d).onclick = () => { d.close(); stop(); };
-  $('#qsU', d).onchange = e => { QS.unit = e.target.value; QS.unitName = e.target.selectedOptions[0].text; V.qrUnit = QS.unit; saveV(); QS.last = ''; qrSum(); qrMissing(true); };
+  $('#qsU', d).onchange = e => { QS.unit = e.target.value; QS.lastT = Date.now(); QS.unitName = e.target.selectedOptions[0].text; V.qrUnit = QS.unit; saveV(); qrSum(); qrMissing(true); };
   $('#qsUndo', d).onclick = () => { const i = QS.log.findIndex(l => l.undo); if (i < 0) return toast('Chưa có gì để Undo'); undo(); QS.log.splice(i, 1); QS.last = ''; qrShow('wait', 'Đã trả lại lượt quét vừa rồi'); };
   $('#qsMis', d).onclick = () => qrMissing();
   const v = $('#qsV', d); qrCam();

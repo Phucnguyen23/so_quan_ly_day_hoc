@@ -43,11 +43,11 @@ Em chưa nhập đủ điểm sẽ để trống, nhập thêm rồi xuất lạ
 Em không dự kiểm tra cuối kì (chuyển đi, chuyển về...) thì gõ / hoặc \ vào ô điểm của kì đó. Em này không tính vào thống kê, file vnEdu để trống ô của em, kì khác vẫn nhập bình thường.
 
 F. MÃ QR NỘP VỞ, SBT
-Mỗi em một mã, dùng chung cho vở và sách bài tập (SBT). Lúc quét bạn chọn đang thu Vở hay Sách bài tập.
+Mỗi em một mã, dùng chung cho vở và sách bài tập (SBT, trên màn quét ghi là Workbook). Lúc quét bạn chọn Vở đủ, Vở thiếu hoặc Workbook.
 1. In nhãn: trên laptop, vào tab Mã QR, chọn lớp và các em cần in, bấm "In nhãn". Dùng giấy decal A4 24 nhãn (70 x 37 mm), khi in chọn khổ A4, tỉ lệ 100%.
 2. Dán nhãn lên bìa. Muốn dán cả vở và SBT thì in hai lần. Em nào mất nhãn thì in lại riêng em đó, mã vẫn như cũ.
-3. Khi chấm: trên laptop vào tab Mã QR, trên điện thoại bấm nút máy ảnh ở giữa thanh dưới. Không cần chọn lớp. Chọn Vở hoặc Sách bài tập, chọn unit, rồi đưa từng cuốn vào khung camera, giữ yên khoảng 1 giây. App kêu bíp và hiện tên em vừa ghi. Khung màu xanh là đang quét Vở, màu vàng là Sách bài tập. Quét trùng chỉ ghi một lần. Quét nhầm thì bấm Undo.
-4. Em nộp vở thiếu: vào tab Nộp bài, bấm vào ô Vở của em đó để đổi sang Thiếu. SBT chỉ có nộp hoặc chưa nộp.
+3. Khi chấm: trên laptop vào tab Mã QR, trên điện thoại bấm nút máy ảnh ở giữa thanh dưới. Không cần chọn lớp. Chọn Vở đủ, Vở thiếu hoặc Workbook, chọn unit, rồi đưa từng cuốn vào khung camera, giữ yên khoảng 1 giây. App kêu bíp và hiện tên em vừa ghi. Khung xanh dương là Vở đủ, xanh lá nhạt là Vở thiếu, vàng là Workbook. Màu đỏ là có chuyện cần để ý. Quét trùng chỉ ghi một lần. Quét nhầm thì bấm Undo.
+4. Vở thiếu: nên chia vở thành hai chồng, quét chồng đủ ở Vở đủ, chồng thiếu ở Vở thiếu. Em đang Thiếu mà nộp bù thì quét ở Vở đủ, app đổi thành đủ và báo màu đỏ. Em đã đủ thì quét ở Vở thiếu không bị đổi; muốn đổi thì sửa ở tab Nộp bài. Workbook chỉ có nộp hoặc chưa nộp.
 Lần đầu quét, trình duyệt hỏi quyền dùng camera: chọn Allow (Cho phép).
 Trong mã QR không có tên hay mã vnEdu của học sinh.
 
