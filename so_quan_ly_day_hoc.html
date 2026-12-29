@@ -99,6 +99,7 @@ th{font-size:.88em;color:var(--mute);text-align:left}
 .mtb td.in input{width:100%;height:33px;border:0;border-radius:0;background:transparent;text-align:center;padding:0;font-variant-numeric:tabular-nums;outline:0}
 .mtb td.in:focus-within{background:var(--card);box-shadow:inset 0 0 0 2px var(--ac)}
 .mtb td.in.mx input{color:var(--dim)}.mtb td.in.lo input{color:var(--th);font-weight:650}
+.mtb td.in.sgp{background:var(--ok-s)}.mtb td.in.sgp input{color:var(--ok);font-weight:800}.mtb td.in.sgm{background:var(--th-s)}.mtb td.in.sgm input{color:var(--th);font-weight:800}.sgn{background:var(--th-s);color:var(--th);border-radius:8px;padding:8px 10px}
 .mtb td.in.bad{background:var(--bad-s)}.mtb td.in.bad input{color:var(--bad)}
 .mtb tr:focus-within td{background:var(--row)}.mtb tr:focus-within td.in:focus-within{background:var(--card)}
 .mtb td.sc{font-weight:650;font-size:1.12em}
@@ -900,7 +901,15 @@ const prevLv = (cls, id, g) => PREV[V.pid].map(p => lvE(evaluate(marksOf(p, cls)
 function markSum() {
   const c = C(), n = { T: 0, H: 0, C: 0 }; let d = 0, s = 0, a = 0;
   actives(c).forEach(x => { const e = evaluate(marksOf(V.pid, V.cls)[x.id], c.grade, V.pid); if (e.absent) a++; if (e.complete) { d++; n[e.xl]++; s += e.score || 0; } });
-  return `<span>Đã nhập <b>${d}/${actives(c).length - a}</b></span>${a ? `<span title="Không tính vào điểm trung bình và thống kê">Không dự KT <b>${a}</b></span>` : ''}<span>T <b>${n.T}</b></span><span>H <b>${n.H}</b></span><span class="${n.C ? 'r' : ''}">C <b>${n.C}</b></span>${isCK(V.pid) && d ? `<span>Điểm trung bình <b>${(s / d).toFixed(1)}</b></span>` : ''}`;
+  return `<span>Đã nhập <b>${d}/${actives(c).length - a}</b></span>${a ? `<span title="Không tính vào điểm trung bình và thống kê">Không dự KT <b>${a}</b></span>` : ''}<span>T <b>${n.T}</b></span><span>H <b>${n.H}</b></span><span class="${n.C ? 'r' : ''}">C <b>${n.C}</b></span>${isCK(V.pid) && d ? `<span>Điểm trung bình <b>${(s / d).toFixed(1)}</b></span>` : ''}${sgBtn()}`;
+}
+/* Dấu + hoặc - sau điểm Nói (rec.sg): ghi chú riêng để sau này quyết định cộng hay trừ. rec.s vẫn là số nên không ảnh hưởng điểm, mức, vnEdu. */
+const sgIds = (cls, pid) => isCK(pid) ? actives(DB.classes[cls]).filter(s => (marksOf(pid, cls)[s.id] || {}).sg).map(s => s.id) : [];
+const sgOn = () => !V.total && isCK(V.pid) && V.sgF === V.cls + '|' + V.pid; // đang lọc các em có dấu; đổi lớp, đổi kì thì tự hết lọc
+const sgShow = rec => rec.sg ? `${rec.s} ${rec.sg === '+' ? '+' : '−'}` : rec.s;
+function sgBtn() {
+  const n = V.total ? 0 : sgIds(V.cls, V.pid).length;
+  return sgOn() ? `<button data-act="sgF" class="pri">${n ? `Đang xem các em có dấu, còn ${n} em` : 'Đã chốt hết'} · Hiện cả lớp</button>` : n ? `<button data-act="sgF" title="Chỉ hiện các em có dấu + hoặc − ở điểm Nói">Còn <b>${n}</b> em có dấu + −</button>` : '';
 }
 const skCls = (v, mx) => v == null ? '' : !validSkill(v, mx) ? 'bad' : v / mx <= .5 ? 'lo' : v === mx ? 'mx' : '';
 function markCells(s, c) {
@@ -911,7 +920,7 @@ function markCells(s, c) {
   const noteTd = `${hn}<td class="pc nt0">${eff.map(k => `<span class="chip ${auto.has(k) && !(nt.on || []).includes(k) ? 'au' : 'w'}">${NOTE_SHORT[k]}</span>`).join('')}<button class="ic" data-nt="${s.id}" title="Cần luyện thêm">${eff.length || nt.txt ? '✎' : '+'}</button></td>`;
   if (!ck) return inp('xl', rec.xl, 'gk ' + (rec.xl || '')) + noteTd;
   const ab = d.ev.absent;
-  const sk = tot ? inp('t', rec.t ?? (d.ev.total != null ? fmt(d.ev.total) : ''), ab ? 'abs' : rec.t != null && !validTotal(rec.t) ? 'bad' : '') : SK.map(([f]) => ab ? inp(f, ABS, 'abs') : inp(f, rec[f], skCls(rec[f], maxOf(g, f)))).join('') + `<td class="c mute pc">${ab ? '<span class="ab">/</span>' : d.ev.total != null ? fmt(d.ev.total) : ''}</td>`;
+  const sk = tot ? inp('t', rec.t ?? (d.ev.total != null ? fmt(d.ev.total) : ''), ab ? 'abs' : rec.t != null && !validTotal(rec.t) ? 'bad' : '') : SK.map(([f]) => ab ? inp(f, ABS, 'abs') : inp(f, f === 's' ? sgShow(rec) : rec[f], skCls(rec[f], maxOf(g, f)) + (f === 's' && rec.sg ? rec.sg === '+' ? ' sgp' : ' sgm' : ''))).join('') + `<td class="c mute pc">${ab ? '<span class="ab">/</span>' : d.ev.total != null ? fmt(d.ev.total) : ''}</td>`;
   const lvTd = `<td class="c">${ab ? '<span class="ab sm">Không dự KT</span>' : d.ev.complete ? `<button class="lvb" data-ov="${s.id}" title="Bấm để chỉnh mức bằng tay">${lv(d.ev.xl)}${rec.ov ? '<i> sửa tay</i>' : ''}</button>` : ''}</td>`;
   return `${sk}<td class="c sc">${scE(d.ev)}</td>${lvTd}${noteTd}<td class="cm pc">${d.ev.complete ? `<div style="display:flex;align-items:center"><button class="txt" data-cm="${s.id}" title="Bấm để sửa" style="flex:1">${esc(d.cm) || '(trống)'}</button>${rec.cm != null ? `<button class="ic" data-cma="${s.id}" title="Dùng lại câu tự động">↺</button>` : ''}<button class="ic" data-cmn="${s.id}" title="Đổi câu khác">⟳</button></div>` : ''}</td>`;
 }
@@ -940,11 +949,11 @@ function vMarkPhone() {
 function vMark() {
   if (isPhone()) return vMarkPhone();
   if (V.mk === 'year') return vYear(); if (V.mk === 'c') return vC();
-  const c = C(), g = c.grade, sc = scaleOf(g), ck = isCK(V.pid), tot = V.total;
+  const c = C(), g = c.grade, sc = scaleOf(g), ck = isCK(V.pid), tot = V.total, only = sgOn() ? sgIds(V.cls, V.pid) : null;
   const skH = tot ? '<th class="c">Tổng <small>/10</small></th>' : SK.map(([f, t]) => `<th class="c">${t} <small>/${sc[f.toUpperCase()]}</small></th>`).join('') + '<th class="c pc">Tổng</th>';
   return `<div class="full"><div class="sum"><span id="msum" style="display:contents">${markSum()}</span><span class="sp"></span>${ck ? `${g <= 2 && !tot ? '<button data-act="fillMax">Điền điểm tối đa ô trống</button>' : ''}<button data-act="bank">Câu nhận xét</button>` : '<button data-act="fillT">Điền T cho em chưa nhập</button>'}</div>
-  <div class="mute sm" style="margin:-4px 0 8px">${ck && tot ? 'Gõ điểm tổng từ 0 đến 10: 85 = 8.5, 825 = 8.25, x = 0. Enter hoặc ↓ xuống dòng.' : ck ? 'Gõ nhanh 175 = 1.75, x = 0. Enter hoặc ↓ xuống dòng, ← → sang ô. Số cam: kĩ năng từ một nửa điểm trở xuống.' : 'Gõ T, H hoặc C, app tự xuống em kế tiếp.'}</div>
-  <div class="box wrap"><table class="mtb"><thead><tr><th class="c">#</th><th>Học sinh</th>${PREV[V.pid].length ? `<th class="c pc">${PREV[V.pid].map(p => PS[p]).join(' ')}</th>` : ''}${ck ? `${skH}<th class="c">Điểm</th><th class="c">Mức</th>${hwHead()}<th class="pc">Cần luyện thêm</th><th class="pc">Nhận xét</th>` : `<th class="c">Mức</th>${hwHead()}<th class="pc">Cần luyện thêm</th>`}</tr></thead><tbody>${actives(c).map((s, i) => markRow(s, i, c)).join('')}</tbody></table></div></div>`;
+  <div class="mute sm" style="margin:-4px 0 8px">${ck && tot ? 'Gõ điểm tổng từ 0 đến 10: 85 = 8.5, 825 = 8.25, x = 0. Enter hoặc ↓ xuống dòng.' : ck ? 'Gõ nhanh 175 = 1.75, x = 0. Enter hoặc ↓ xuống dòng, ← → sang ô. Số cam: kĩ năng từ một nửa điểm trở xuống. Ô Nói: thêm + hoặc - sau điểm (15+) để tự nhắc, không tính vào điểm.' : 'Gõ T, H hoặc C, app tự xuống em kế tiếp.'}</div>
+  <div class="box wrap"><table class="mtb"><thead><tr><th class="c">#</th><th>Học sinh</th>${PREV[V.pid].length ? `<th class="c pc">${PREV[V.pid].map(p => PS[p]).join(' ')}</th>` : ''}${ck ? `${skH}<th class="c">Điểm</th><th class="c">Mức</th>${hwHead()}<th class="pc">Cần luyện thêm</th><th class="pc">Nhận xét</th>` : `<th class="c">Mức</th>${hwHead()}<th class="pc">Cần luyện thêm</th>`}</tr></thead><tbody>${actives(c).map((s, i) => !only || only.includes(s.id) ? markRow(s, i, c) : '').join('')}</tbody></table></div></div>`;
 }
 function refreshMark(id) {
   const tr = $(`tr[data-row="${CSS.escape(id)}"]`); if (!tr) return;
@@ -961,15 +970,23 @@ function saveMark(id, f, raw) {
     // gõ / hoặc \ ở ô nào cũng được: em không dự kiểm tra kì này, kì khác giữ nguyên
     if (rec.t === ABS) return;
     const had = SK.some(([k]) => rec[k] != null) || rec.t != null;
-    rec.t = ABS; SK.forEach(([k]) => delete rec[k]); delete rec.ov;
+    rec.t = ABS; SK.forEach(([k]) => delete rec[k]); delete rec.ov; delete rec.sg;
     toast(`Đã ghi “/”: em này không dự kiểm tra ${PS[V.pid]}, không tính vào thống kê.${had ? ' Bấm Undo nếu nhầm.' : ''}`, 5000);
   } else if (f === 't') {
     const v = parseTotal(raw), cur = evaluate(rec, g, V.pid).total;
     if (rec.t == null && cur != null && v === cur) return;
     // gõ điểm tổng thì bỏ điểm 4 kĩ năng: báo để giáo viên biết còn Undo
     const had = SK.some(([k]) => rec[k] != null);
-    if (v == null) { delete rec.t; } else { rec.t = isNaN(v) ? raw : v; SK.forEach(([k]) => delete rec[k]); if (!validTotal(rec.t)) toast('Điểm tổng từ 0 đến 10, bước 0.25'); else if (had) toast('Đã thay điểm 4 kĩ năng bằng điểm tổng. Bấm Undo để lấy lại.', 5000); }
+    if (v == null) { delete rec.t; } else { rec.t = isNaN(v) ? raw : v; SK.forEach(([k]) => delete rec[k]); delete rec.sg; if (!validTotal(rec.t)) toast('Điểm tổng từ 0 đến 10, bước 0.25'); else if (had) toast('Đã thay điểm 4 kĩ năng bằng điểm tổng. Bấm Undo để lấy lại.', 5000); }
   } else {
+    if (f === 's') {
+      // "15+", "1.5 −" hoặc chỉ gõ dấu khi đã có điểm; gõ số không kèm dấu là đã quyết xong, bỏ dấu
+      const m = /^(.*?)\s*([+\-−–])$/.exec(raw.trim()); delete rec.sg;
+      if (m) {
+        raw = m[1] || String(rec.s ?? '');
+        if (validSkill(parseSkill(raw, maxOf(g, f)), maxOf(g, f))) rec.sg = m[2] === '+' ? '+' : '-'; else if (!raw) return toast('Gõ điểm Nói trước rồi thêm dấu, ví dụ 15+');
+      }
+    }
     const mx = maxOf(g, f), v = parseSkill(raw, mx);
     if (v == null && rec.t === ABS) { delete rec.t; }
     const hadT = rec.t != null && rec.t !== ABS;
@@ -1193,7 +1210,7 @@ const HELP = [
   ['Sơ đồ lớp', 'Xem chỗ ngồi, sĩ số và tag của từng em.', 'Bấm tên học sinh để gắn tag đặc điểm cho kì hiện tại, gắn được nhiều tag, xong thì bấm Xong hoặc bấm ra ngoài. Bấm ổ khoá để mở, rồi kéo thả đổi chỗ.'],
   ['Học sinh', 'Gắn tag đặc điểm cho từng em.', 'Chọn kì, bấm vào tag để bật hoặc tắt. Màu tím là tag của kì trước.'],
   ['Nộp bài', 'Theo dõi nộp vở và SBT (lớp 3, 4, 5).', 'Nhấp đúp vào ô (hoặc nhấp 1 lần, chọn cạnh nút Undo). Vở: ✓ là đã nộp, nhấp tiếp là Thiếu, nhấp nữa là trống. SBT chỉ có ✓ hoặc trống. Bấm chọn một ô rồi dùng phím: Space tick/bỏ tick, X là đã nộp, T là Thiếu (chỉ Vở), Delete để xoá, mũi tên để di chuyển. Trên điện thoại chỉ cần chạm.'],
-  ['Điểm', 'Nhập điểm kiểm tra định kì, xếp loại và nhận xét.', 'Chọn kì, gõ điểm rồi Enter. Ở kì cuối, chọn Nhập điểm theo (cạnh nút Undo): Từng kĩ năng là gõ điểm Nghe, Đọc, Viết, Nói; Điểm tổng là chỉ gõ một điểm trên 10, dùng cho mọi khối lớp. App tự xếp loại và gợi ý nhận xét, bấm vào để sửa. Xong thì bấm nút đỏ Xuất vnEdu. Trên điện thoại chỉ xem mức của 4 kì và ghi chú. Em không dự kiểm tra cuối kì (chuyển đi...) thì gõ / vào ô điểm: không tính vào thống kê, xuất vnEdu để trống. Kì khác vẫn nhập bình thường.'],
+  ['Điểm', 'Nhập điểm kiểm tra định kì, xếp loại và nhận xét.', 'Chọn kì, gõ điểm rồi Enter. Ở kì cuối, chọn Nhập điểm theo (cạnh nút Undo): Từng kĩ năng là gõ điểm Nghe, Đọc, Viết, Nói; Điểm tổng là chỉ gõ một điểm trên 10, dùng cho mọi khối lớp. App tự xếp loại và gợi ý nhận xét, bấm vào để sửa. Xong thì bấm nút đỏ Xuất vnEdu. Ở ô Nói gõ thêm + hoặc - sau điểm (15+) để tự nhắc cộng hay trừ, không ảnh hưởng điểm; gõ lại điểm không kèm dấu là xong. Trên điện thoại chỉ xem mức của 4 kì và ghi chú. Em không dự kiểm tra cuối kì (chuyển đi...) thì gõ / vào ô điểm: không tính vào thống kê, xuất vnEdu để trống. Kì khác vẫn nhập bình thường.'],
   ['Thống kê', 'Xem kết quả học kì I và cả năm.', 'Có số em theo từng mức, từng con điểm và từng kĩ năng.'],
   ['Mã QR', 'In nhãn và quét nộp vở, sách bài tập.', 'Mỗi em một mã, dùng chung cho vở và sách bài tập. In nhãn trên máy tính (giấy decal A4 24 nhãn). Khi chấm: chọn <b>Vở đủ</b>, <b>Vở thiếu</b> hoặc <b>Workbook</b>, chọn unit, bấm <b>Bắt đầu quét</b> rồi đưa từng cuốn vào camera. Trên điện thoại, bấm nút máy ảnh ở giữa. Em đang Thiếu mà quét ở Vở đủ thì đổi thành đủ. Em đã đủ thì quét ở Vở thiếu không đổi, muốn đổi thì sửa ở tab Nộp bài.'],
   ['Thiết lập', 'Chọn nơi lưu dữ liệu, màu, tag, số unit.', 'Dữ liệu lưu trên máy. Muốn dùng nhiều máy hoặc điện thoại thì đồng bộ qua Google Drive.']];
@@ -1301,7 +1318,7 @@ document.addEventListener('change', e => {
   if (d.from != null) { V.from = +t.value; if (V.to < V.from) V.to = V.from; return render(true); }
   if (d.to != null) { V.to = +t.value === C().units.length ? 99 : +t.value; if (V.from > V.to) V.from = V.to; return render(true); }
   if (d.hs != null) { V.hideSkip = t.checked; return render(true); }
-  if (d.f) { const id = t.closest('tr').dataset.row; saveMark(id, d.f, t.value); const r = marksOf(V.pid, V.cls)[id]; t.value = d.f === 't' ? (r?.t ?? t.value) : r?.t === ABS ? ABS : r?.[d.f] ?? ''; return refreshMark(id); }
+  if (d.f) { const id = t.closest('tr').dataset.row; saveMark(id, d.f, t.value); const r = marksOf(V.pid, V.cls)[id]; t.value = d.f === 't' ? (r?.t ?? t.value) : r?.t === ABS ? ABS : (d.f === 's' && r ? sgShow(r) : r?.[d.f]) ?? ''; return refreshMark(id); }
   if (d.memo) { const r = clone(tagRec(V.cls, d.memo)); r.txt = t.value.trim(); if (!r.txt) delete r.txt; put([[['tags', V.cls, d.memo], r]]); if (sideId) render(true); return; }
   if (d.desk != null) { const v = t.value; return editClass(c => { c.seating.desk = c.seating.flip ? turn(v) : v; }); }
   if (d.lay) { const S = C().seating, o = clone(S), v = Math.max(1, Math.min(+t.max, +t.value || 1)); const ns = {}; S[d.lay] = v; for (const [k, id] of Object.entries(o.seats)) { const [r, c] = k.split('-').map(Number), b = Math.floor(c / o.per), p = c % o.per; if (r < S.rows && b < S.blocks && p < S.per) ns[`${r}-${b * S.per + p}`] = id; } S.seats = ns; touchClass(C()); return render(true); }
@@ -1368,6 +1385,7 @@ const ACT = {
     showDlg(`<h2>Xoá trắng lớp ${esc(V.cls)}?</h2><p>Sẽ xoá <b>${esc(what)}</b>.</p><p>${note}</p>${extra.length ? `<p><label><input type="checkbox" id="wx"> Xoá luôn phần “Cần luyện thêm” tự chọn của ${extra.length} em (dùng chung cả học kì)</label></p>` : ''}<p class="sm">Bấm Undo để lấy lại, miễn là chưa tải lại trang.</p><div class="row"><button data-x>Giữ lại</button><button class="del" id="ok">Xoá trắng</button></div>`, () => $('#ok').onclick = () => { const all = l.concat($('#wx')?.checked ? extra : []); dlg.close(); if (!all.length) return; put(all); render(true); toast('Đã xoá trắng. Bấm Undo để lấy lại.'); });
   },
   fillT() { const l = actives(C()).filter(s => !(marksOf(V.pid, V.cls)[s.id] || {}).xl).map(s => [['marks', V.pid, V.cls, s.id], { ...marksOf(V.pid, V.cls)[s.id], xl: 'T' }]); if (!l.length) return toast('Em nào cũng đã có mức'); put(l); render(true); toast(`Đã điền T cho ${l.length} em. Bấm Undo nếu nhầm.`); },
+  sgF() { V.sgF = sgOn() ? null : V.cls + '|' + V.pid; render(); },
   fillMax() {
     const c = C(), sc = scaleOf(c.grade); let a = 0; const l = [];
     for (const s of actives(c)) { const r = clone(marksOf(V.pid, V.cls)[s.id] || {}), e0 = evaluate(r, c.grade, V.pid); if (e0.complete || e0.absent) continue; const e = SK.filter(([f]) => r[f] == null); if (!e.length) continue; if (e.length === 4) a++; e.forEach(([f]) => r[f] = sc[f.toUpperCase()]); l.push([['marks', V.pid, V.cls, s.id], r]); }
@@ -1400,7 +1418,7 @@ const ACT = {
   },
   xlsC() { const l = listC(); if (!l.length) return toast('Chưa có em nào để xuất'); return sheetOut([['Chưa hoàn thành', [['STT', 'Lớp', 'Mã học sinh', 'Họ và tên', 'GK1', 'Điểm CK1', 'CK1', 'GK2', 'Điểm CK2', 'CK2', 'Cần luyện thêm'], ...l.map((r, i) => [i + 1, r.x, r.s.id, full(r.s), r.d.gk1.ev.xl || '', scX(r.d.ck1.ev), r.d.ck1.ev.xl || '', r.d.gk2.ev.xl || '', scX(r.d.ck2.ev), r.d.ck2.ev.xl || '', r.need.map(k => NOTE_SHORT[k]).join(', ')])], [5, 6, 13, 28, 6, 9, 6, 6, 9, 6, 40]]], 'Hoc-sinh-chua-hoan-thanh'); },
   xlsYear() { return sheetOut(classNames().map(x => [x, [['STT', 'Mã học sinh', 'Họ và tên', 'GK1', 'Điểm CK1', 'CK1', 'GK2', 'Điểm CK2', 'CK2', 'Nhận xét cuối năm'], ...actives(DB.classes[x]).map((s, i) => { const d = p => rowData(x, p, s.id, DB.classes[x].grade), a = d('ck1'), z = d('ck2'); return [i + 1, s.id, full(s), d('gk1').ev.xl || '', scX(a.ev), a.ev.xl || '', d('gk2').ev.xl || '', scX(z.ev), z.ev.xl || '', z.cm || '']; })], [5, 13, 28, 6, 9, 6, 6, 9, 6, 70]]), 'Tong-hop-ca-nam'); },
-  expVn() { const all = classNames(), N = sizeOf(all); showDlg(`<h2>Xuất file vnEdu</h2><p>Số em đã có đánh giá:</p><div class="vn">${PERIODS.map(p => { const d = scoreStat(all, p).d; return `<div class="${d === N ? 'ok' : ''}"><span>${PS[p]}</span><b>${d}/${N}</b></div>`; }).join('')}</div>${VN_STEPS}<div class="row"><button data-x>Huỷ</button><button class="vnb" id="ok">Chọn file vừa tải từ vnEdu</button></div>`, () => $('#ok').onclick = () => { dlg.close(); pickFile('.xls,.xlsx', async ([f]) => { await need('XLSX'); const r = exportVn(new Uint8Array(await f.arrayBuffer()), f.name); saveBlob(new Blob([r.out], { type: 'application/vnd.ms-excel' }), r.name); okDlg(`Đã điền ${r.n} em, ${PLABEL[r.pid]}`, r.html); }, true); }); },
+  expVn() { const all = classNames(), N = sizeOf(all); showDlg(`<h2>Xuất file vnEdu</h2><p>Số em đã có đánh giá:</p><div class="vn">${PERIODS.map(p => { const d = scoreStat(all, p).d; return `<div class="${d === N ? 'ok' : ''}"><span>${PS[p]}</span><b>${d}/${N}</b></div>`; }).join('')}</div>${sgNote(all)}${VN_STEPS}<div class="row"><button data-x>Huỷ</button><button class="vnb" id="ok">Chọn file vừa tải từ vnEdu</button></div>`, () => $('#ok').onclick = () => { dlg.close(); pickFile('.xls,.xlsx', async ([f]) => { await need('XLSX'); const r = exportVn(new Uint8Array(await f.arrayBuffer()), f.name); saveBlob(new Blob([r.out], { type: 'application/vnd.ms-excel' }), r.name); okDlg(`Đã điền ${r.n} em, ${PLABEL[r.pid]}`, r.html); }, true); }); },
   xlsHw
 };
 function pickFile(accept, fn, one) { const i = document.createElement('input'); i.type = 'file'; i.accept = accept; i.multiple = !one; i.onchange = async () => { if (i.files.length) try { await fn([...i.files]); } catch (e) { okDlg('Không thực hiện được', `<p>${esc(e.message)}</p>`); } }; i.click(); }
@@ -1471,6 +1489,7 @@ function importVn(sheets) {
     if (w.length) put(w); return `<li><b>${esc(s.cls)}</b>: ${s.students.length} em${r.isNew ? ', lớp mới' : r.add ? `, ${r.add} em mới` : ''}${r.gone ? `, ${r.gone} em không còn trong file (đã chuyển sang “nghỉ”)` : ''}${g ? `, lấy ${g} mức ${PLABEL[s.pid]}` : ''}</li>`; });
   changed(); flush(); undoS = []; render(); return `<ul>${l.join('')}</ul>`;
 }
+const sgNote = all => PERIODS.map(p => { const l = all.map(x => [x, sgIds(x, p).length]).filter(y => y[1]); return l.length ? `<p class="sgn"><b>${PS[p]}: còn ${l.reduce((a, y) => a + y[1], 0)} em có dấu + − ở điểm Nói</b> (${l.map(([x, n]) => `${esc(x)}: ${n}`).join(', ')}). Vẫn xuất được, dấu không ghi ra file.</p>` : ''; }).join('');
 function exportVn(buf, name) {
   const wb = XLSX.read(buf, { type: 'array', cellStyles: true }), sheets = parseVnEduBook(wb); if (!sheets.length) throw new Error('Đây không phải file sổ điểm vnEdu.');
   const sc = sheets[0].school; if (sc && DB.meta.school && schoolKey(sc) !== schoolKey(DB.meta.school)) throw new Error(`File mẫu này là của ${sc}, không phải ${DB.meta.school}.`);

@@ -35,6 +35,7 @@ Nếu còn nhập thêm ở app cũ: vào Thiết lập > Nạp từ app cũ, ch
 
 E. XUẤT ĐIỂM LÊN VNEDU
 Trước khi xuất, nhập điểm ở tab Điểm. Ở kì cuối, chọn "Nhập điểm theo" cạnh nút Undo: "Từng kĩ năng" (gõ điểm Nghe, Đọc, Viết, Nói) hoặc "Điểm tổng" (chỉ gõ một điểm trên 10). Lớp nào cũng chọn được.
+Phân vân điểm Nói: gõ thêm + hoặc - sau điểm, ví dụ 15+. Dấu chỉ để bạn tự nhắc, không đổi điểm và không ghi ra file vnEdu. Bấm "Còn ... em có dấu + −" phía trên bảng để xem riêng các em đó. Khi quyết xong, gõ lại điểm không kèm dấu.
 1. Vào vnEdu, tải file Excel sổ điểm của đúng kì cần nhập.
 2. Trong app trên laptop, bấm nút đỏ "Xuất vnEdu" ở thanh trên cùng, chọn file vừa tải.
 3. App tự nhận ra kì, điền cho tất cả các lớp và tải về một file mới có chữ "da nhap". File gốc giữ nguyên.
