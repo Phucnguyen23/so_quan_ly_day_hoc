@@ -908,6 +908,21 @@ function markSum() {
 /* Dấu + hoặc - sau điểm Nói (rec.sg): ghi chú riêng để sau này quyết định cộng hay trừ. rec.s vẫn là số nên không ảnh hưởng điểm, mức, vnEdu. */
 const sgIds = (cls, pid) => isCK(pid) ? actives(DB.classes[cls]).filter(s => (marksOf(pid, cls)[s.id] || {}).sg).map(s => s.id) : [];
 const sgOn = () => !V.total && isCK(V.pid) && V.sgF === V.cls + '|' + V.pid; // đang lọc các em có dấu; đổi lớp, đổi kì thì tự hết lọc
+const SG_RE = /^(.*?)\s*([+\-−–])$/;
+/* Trước 29/12/2026 gõ "2-" bị lưu nguyên thành chữ (ô đỏ, không tính điểm): tách thành số và dấu. u + 1 để thắng đúng bản cũ đó, không đè lần sửa nào sau nó. */
+function fixSg() {
+  let n = 0;
+  for (const pid of ['ck1', 'ck2']) for (const cls in DB.marks[pid] || {}) {
+    const g = DB.classes[cls]?.grade, l = DB.marks[pid][cls]; if (!g) continue;
+    for (const id in l) {
+      const r = l[id], m = typeof r.s === 'string' && SG_RE.exec(r.s.trim()); if (!m || !m[1]) continue;
+      const mx = maxOf(g, 's'), v = parseSkill(m[1], mx); if (!validSkill(v, mx)) continue;
+      l[id] = { ...r, s: v, sg: m[2] === '+' ? '+' : '-', u: (r.u || 0) + 1 }; n++;
+    }
+  }
+  if (n) changed();
+  return n;
+}
 const sgShow = rec => rec.sg ? `${rec.s} ${rec.sg === '+' ? '+' : '−'}` : rec.s;
 function sgBtn() {
   const n = V.total ? 0 : sgIds(V.cls, V.pid).length;
@@ -983,7 +998,7 @@ function saveMark(id, f, raw) {
   } else {
     if (f === 's') {
       // "15+", "1.5 −" hoặc chỉ gõ dấu khi đã có điểm; gõ số không kèm dấu là đã quyết xong, bỏ dấu
-      const m = /^(.*?)\s*([+\-−–])$/.exec(raw.trim()); delete rec.sg;
+      const m = SG_RE.exec(raw.trim()); delete rec.sg;
       if (m) {
         raw = m[1] || String(rec.s ?? '');
         if (validSkill(parseSkill(raw, maxOf(g, f)), maxOf(g, f))) rec.sg = m[2] === '+' ? '+' : '-'; else if (!raw) return toast('Gõ điểm Nói trước rồi thêm dấu, ví dụ 15+');
@@ -1453,7 +1468,7 @@ function importOld(items) {
     if (d.app === 'so-day-hoc') { DB = mergeDoc(DB, d); rep.push(`<li>${esc(name)}: đã gộp dữ liệu của app này</li>`); }
     else if (d.years) rep.push(impVo(d)); else if (d.classes && d.marks) rep.push(impDiem(d)); else rep.push(`<li>${esc(name)}: không phải dữ liệu của hai app cũ</li>`);
   }
-  changed(); flush(); undoS = []; render(); return `<ul>${rep.join('')}</ul>`;
+  fixSg(); changed(); flush(); undoS = []; render(); return `<ul>${rep.join('')}</ul>`;
 }
 function impDiem(d) {
   for (const [k, c] of Object.entries(d.classes)) roster(k, c.grade, c.students);
@@ -1523,7 +1538,7 @@ async function fsTry(f) { try { await f(); } catch (e) { if (e.name !== 'AbortEr
 async function readFile(h) { const f = await h.getFile(), t = await f.text(); let d = null; if (t.trim()) { d = JSON.parse(t); if (d.app !== 'so-day-hoc') throw new Error('Đây không phải file dữ liệu của app này. Nếu là file của app cũ, dùng nút “Nạp từ app cũ”.'); } return { d, mod: f.lastModified }; }
 async function attach(h, fresh) { if (DEMO) return; let d = null; if (!fresh) { const r = await readFile(h); d = r.d; FS.mod = r.mod; } if (d) absorb(d); FS.h = h; FS.state = 'ok'; await idb('readwrite', s => s.put(h, 'h')).catch(() => { }); ls.set('sodayhoc_v1', DB); await writeFile(true); }
 async function openHandle(h, ask) { FS.h = h; const o = { mode: 'readwrite' }; let p = await h.queryPermission(o); if (p !== 'granted' && ask) p = await h.requestPermission(o); if (p !== 'granted') { FS.state = 'perm'; return; } await attach(h); }
-function absorb(d) { const m = mergeDoc(DB, d), diff = JSON.stringify(m) !== JSON.stringify(DB); if (diff) { DB = m; ver++; CL.pending = true; if (typing()) later = true; else render(true); } return diff; }
+function absorb(d) { const m = mergeDoc(DB, d), diff = JSON.stringify(m) !== JSON.stringify(DB); if (diff) { DB = m; ver++; CL.pending = true; fixSg(); if (typing()) later = true; else render(true); } return diff; }
 function queueFile() { clearTimeout(FS.t); FS.t = setTimeout(() => { FS.q = FS.q.then(() => writeFile()).catch(e => { FS.state = e.name === 'NotAllowedError' ? 'perm' : 'err'; status(); }); }, 700); }
 async function writeFile(force) { if (DEMO) return; const f = await FS.h.getFile(); if (!force && f.lastModified > FS.mod) { const { d } = await readFile(FS.h); if (d) absorb(d); } const w = await FS.h.createWritable(); await w.write(JSON.stringify(DB)); await w.close(); FS.mod = (await FS.h.getFile()).lastModified; status(); }
 async function pullFile() { if (FS.state !== 'ok') return; try { const f = await FS.h.getFile(); if (f.lastModified > FS.mod) { const { d, mod } = await readFile(FS.h); FS.mod = mod; if (d && absorb(d)) ls.set('sodayhoc_v1', DB); } } catch (e) { } }
@@ -1542,7 +1557,7 @@ async function sync(manual) {
   try {
     const j = await call({ key: CL.key, rev: CL.rev || '', doc: send ? DB : null });
     if (DEMO) return;
-    if (j.doc) { const m = mergeDoc(DB, j.doc); if (JSON.stringify(m) !== JSON.stringify(DB)) { DB = m; if (typing()) later = true; else render(true); } }
+    if (j.doc) { const m = mergeDoc(DB, j.doc); if (JSON.stringify(m) !== JSON.stringify(DB)) { DB = m; fixSg(); if (typing()) later = true; else render(true); } }
     if (v === ver) CL.pending = false; else again = true;
     CL.rev = j.rev; CL.last = Date.now(); CL.state = 'ok'; CL.msg = ''; ls.set('sodayhoc_v1', DB); if (FS.state === 'ok' && j.doc) queueFile(); if (manual) toast('Đã đồng bộ với Google Drive');
   } catch (e) {
@@ -1560,7 +1575,7 @@ function status() {
 }
 addEventListener('online', () => sync()); addEventListener('focus', () => { pullFile(); sync(); });
 setInterval(() => { if (document.visibilityState === 'visible') { sync(); pullFile(); } }, 45000);
-render(); sync();
+fixSg(); render(); sync();
 // giữ sẵn trang trong máy để mất mạng vẫn mở được
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => { });
 if (FS.ok) idb('readonly', s => s.get('h')).then(h => h && openHandle(h, false)).then(() => status()).catch(() => { });
